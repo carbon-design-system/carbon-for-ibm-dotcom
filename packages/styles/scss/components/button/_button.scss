@@ -42,6 +42,8 @@
     .#{$prefix}--btn {
       display: inline-block;
       overflow: hidden;
+      // Cap width at 48 characters (or the container width, if smaller) so long
+      // labels truncate with an ellipsis instead of stretching the button.
       max-inline-size: min(100%, 48ch);
       text-overflow: ellipsis;
       white-space: nowrap;
