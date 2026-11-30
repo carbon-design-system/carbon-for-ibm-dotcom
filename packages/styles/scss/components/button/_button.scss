@@ -27,6 +27,10 @@
       }
     }
 
+    ::slotted([slot='icon']) {
+      @extend .#{$prefix}--btn__icon;
+    }
+
     svg {
       @extend .#{$prefix}--btn__icon;
 
@@ -36,8 +40,11 @@
     }
 
     .#{$prefix}--btn {
-      flex-grow: 1;
-      max-inline-size: 100%;
+      display: inline-block;
+      overflow: hidden;
+      max-inline-size: min(100%, 48ch);
+      text-overflow: ellipsis;
+      white-space: nowrap;
 
       &:hover svg {
         transform: scale(1.1);

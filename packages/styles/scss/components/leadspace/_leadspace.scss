@@ -1,5 +1,5 @@
 /**
- * Copyright IBM Corp. 2016, 2025
+ * Copyright IBM Corp. 2016, 2026
  *
  * This source code is licensed under the Apache-2.0 license found in the
  * LICENSE file in the root directory of this source tree.
@@ -165,20 +165,6 @@ $btn-min-width: 26;
 
       @include breakpoint(lg) {
         position: static;
-      }
-    }
-
-    ::slotted(#{$c4d-prefix}-button-group),
-    ::slotted(#{$c4d-prefix}-leadspace-block-cta) {
-      @include breakpoint(md) {
-        display: grid;
-        grid-template-columns: repeat(
-          var(--#{$c4d-prefix}--button-group--item-count),
-          1fr
-        );
-        @media print {
-          display: block;
-        }
       }
     }
 

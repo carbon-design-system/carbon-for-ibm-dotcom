@@ -69,10 +69,7 @@ export const StoryContent = () =>
       >
       Optimize your IT infrastructure — on-premises and in the cloud — with the
       flexibility and control that comes with open source development
-      <c4d-button-group
-        slot="action"
-        role="list"
-        style="--c4d--button-group--item-count:2;">
+      <c4d-button-group slot="action" role="list">
         <c4d-button-group-item
           aria-label=""
           href="https://example.com"
@@ -318,10 +315,7 @@ export const StoryContent = () =>
                   >Get started with Linux servers and operating systems at the
                   foundation of your IT infrastructure.</c4d-content-block-copy
                 >
-                <c4d-button-group
-                  slot="action"
-                  role="list"
-                  style="--c4d--button-group--item-count:2;">
+                <c4d-button-group slot="action" role="list">
                   <c4d-button-group-item
                     aria-label=""
                     href="https://example.com"

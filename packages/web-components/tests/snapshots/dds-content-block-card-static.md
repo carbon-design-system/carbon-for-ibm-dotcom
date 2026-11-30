@@ -32,7 +32,6 @@
   <c4d-button-group
     data-autoid="c4d--button-group"
     role="list"
-    style="--c4d--button-group--item-count: 2;"
   >
     <c4d-button-group-item
       cta-type=""
@@ -131,7 +130,6 @@
   <c4d-button-group
     data-autoid="c4d--button-group"
     role="list"
-    style="--c4d--button-group--item-count: 2;"
   >
     <c4d-button-group-item
       cta-type=""
