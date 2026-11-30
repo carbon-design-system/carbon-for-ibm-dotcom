@@ -1,7 +1,7 @@
 /**
  * @license
  *
- * Copyright IBM Corp. 2024
+ * Copyright IBM Corp. 2024, 2026
  *
  * This source code is licensed under the Apache-2.0 license found in the
  * LICENSE file in the root directory of this source tree.
@@ -36,8 +36,12 @@ export default {
         );
         const body = text(
           'Body Text (HTML Enabled)',
-          '<p>Easily deploy and embed AI across your business.</p>'
+          'Easily deploy and embed AI across your business.'
         );
+        const showCopyMobile = boolean('Show copy below lg', false);
+        const tag = text('Tag (hides the image)', '');
+        const date = text('Event date', 'Oct 23, 2026');
+        const time = text('Event time', '9:00 AM ET');
         const cta = text('CTA Label', 'Try Today');
         const ctaType = select('CTA Type', ctaTypes, ctaTypes[0]);
         const tocLayout = boolean('Render in TOC', false);
@@ -49,6 +53,10 @@ export default {
           ctaType,
           tocLayout,
           hasImage,
+          showCopyMobile,
+          tag,
+          date,
+          time,
         };
       },
     },
@@ -84,9 +92,20 @@ export default {
 };
 
 export const Default = (args) => {
-  const { heading, body, hasImage, cta, ctaType } = args?.PromoBanner ?? {};
+  const {
+    heading,
+    body,
+    hasImage,
+    cta,
+    ctaType,
+    showCopyMobile,
+    tag,
+    date,
+    time,
+  } = args?.PromoBanner ?? {};
   return html`
-    <c4d-promo-banner>
+    <c4d-promo-banner ?show-copy-mobile=${showCopyMobile}>
+      ${tag ? html`<span slot="tag">${tag}</span>` : ''}
       ${hasImage !== false // Need explicit check to test image container queries.
         ? html`
             <c4d-image
@@ -104,7 +123,16 @@ export const Default = (args) => {
             </c4d-image>
           `
         : ''}
-      ${unsafeHTML(heading)} ${unsafeHTML(body)}
+      ${unsafeHTML(heading)}
+      ${body ? html`<div slot="copy">${unsafeHTML(body)}</div>` : ''}
+      ${date || time
+        ? html`
+            <div slot="details">
+              ${date ? html`<div>${date}</div>` : ''}
+              ${time ? html`<div>${time}</div>` : ''}
+            </div>
+          `
+        : ''}
       ${cta
         ? html`
             <c4d-button-cta

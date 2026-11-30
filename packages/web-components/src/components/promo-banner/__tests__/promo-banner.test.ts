@@ -11,27 +11,23 @@ import { html, render } from 'lit';
 import '../../cta/button-cta';
 import '../promo-banner';
 import C4DPromoBanner from '../promo-banner';
-import { CTA_TYPE } from '../../cta/defs';
 
 const template = (props?) => {
-  const {
-    heading,
-    copy,
-    cta,
-    ctaType = CTA_TYPE.LOCAL,
-    href = 'https://example.com',
-  } = props ?? {};
+  const { tag, image, copy, details, cta, showCopyMobile } = props ?? {};
   return html`
-    <c4d-promo-banner>
-      <h5>${heading}</h5>
-      <p>${copy}</p>
+    <c4d-promo-banner ?show-copy-mobile=${showCopyMobile}>
+      ${tag ? html`<span slot="tag">${tag}</span>` : ''}
+      ${image ? html`<img slot="image" alt="" src="${image}" />` : ''}
+      <h5>Heading</h5>
+      ${copy ? html`<p slot="copy">${copy}</p>` : ''}
+      ${details ? html`<div slot="details">${details}</div>` : ''}
       ${cta
         ? html`
             <c4d-button-cta
-              cta-type="${ctaType}"
+              cta-type="local"
               kind="tertiary"
               slot="cta"
-              href="${href}">
+              href="https://example.com">
               ${cta}
             </c4d-button-cta>
           `
@@ -40,83 +36,95 @@ const template = (props?) => {
   `;
 };
 
+const getBanner = async () => {
+  const element = document.body.querySelector(
+    'c4d-promo-banner'
+  ) as C4DPromoBanner;
+  // Wait for the first render, then for the slotchange-driven re-render.
+  await element.updateComplete;
+  await new Promise((resolve) => setTimeout(resolve));
+  await element.updateComplete;
+  return element;
+};
+
+const part = (element: C4DPromoBanner, name: string) =>
+  element.shadowRoot!.querySelector(`[part="${name}"]`) as HTMLElement;
+
 describe('c4d-promo-banner', function () {
   describe('Rendering', function () {
-    it('should render desktop layout by default', async function () {
-      render(
-        template({
-          heading: 'Heading',
-          copy: 'Copy',
-          cta: 'Try Today',
-        }),
-        document.body
-      );
-      await Promise.resolve();
-      const element = document.body.querySelector(
-        'c4d-promo-banner'
-      ) as C4DPromoBanner;
-      expect(element).toBeDefined();
-      expect(
-        element.shadowRoot?.querySelector('.banner-wrapper')
-      ).toBeDefined();
+    it('should hide empty optional regions', async function () {
+      render(template(), document.body);
+      const element = await getBanner();
+      ['tag', 'image', 'copy', 'details', 'cta'].forEach((name) => {
+        expect(part(element, name).hidden).toBe(true);
+      });
+      expect(part(element, 'content').hidden).toBe(false);
     });
 
-    it('should render mobile layout and cta icon without error', async function () {
+    it('should show filled regions', async function () {
       render(
         template({
-          heading: 'Heading',
+          tag: 'Webinar',
           copy: 'Copy',
-          cta: 'Try Today',
-          ctaType: CTA_TYPE.LOCAL,
-          href: 'https://example.com',
+          details: 'Oct 23, 2026',
+          cta: 'Learn more',
         }),
         document.body
       );
-      await Promise.resolve();
-      const element = document.body.querySelector(
-        'c4d-promo-banner'
-      ) as C4DPromoBanner;
-      element.isDesktopVersion = false;
-      await element.updateComplete;
-
-      const ctaLink = element.shadowRoot?.querySelector('a.banner-cta');
-      expect(ctaLink).toBeDefined();
-      expect(ctaLink?.getAttribute('href')).toBe('https://example.com');
-
-      const icon = element.shadowRoot?.querySelector('.banner-cta-icon svg');
-      expect(icon).toBeDefined();
+      const element = await getBanner();
+      ['tag', 'copy', 'details', 'cta'].forEach((name) => {
+        expect(part(element, name).hidden).toBe(false);
+      });
     });
 
-    it('should swap between mobile and desktop layout when breakpoint changes', async function () {
+    it('should not render its own link around the banner', async function () {
+      render(template({ cta: 'Learn more' }), document.body);
+      const element = await getBanner();
+      expect(element.shadowRoot!.querySelector('a')).toBeNull();
+    });
+
+    it('should hide the image when a tag is present', async function () {
       render(
         template({
-          heading: 'Heading',
-          copy: 'Copy',
-          cta: 'Try Today',
-          ctaType: CTA_TYPE.LOCAL,
-          href: 'https://example.com',
+          tag: 'Webinar',
+          image: 'data:image/gif;base64,R0lGODlhAQABAAAAACw=',
         }),
         document.body
       );
-      await Promise.resolve();
-      const element = document.body.querySelector(
-        'c4d-promo-banner'
-      ) as C4DPromoBanner;
-      expect(element).toBeDefined();
+      const element = await getBanner();
+      expect(part(element, 'tag').hidden).toBe(false);
+      expect(part(element, 'image').hidden).toBe(true);
+    });
 
-      // Switch to mobile layout
-      element.isDesktopVersion = false;
-      await element.updateComplete;
-      expect(element.isDesktopVersion).toBe(false);
-      expect(element.shadowRoot?.querySelector('a.banner-cta')).toBeDefined();
+    it('should show the image when there is no tag', async function () {
+      render(
+        template({ image: 'data:image/gif;base64,R0lGODlhAQABAAAAACw=' }),
+        document.body
+      );
+      const element = await getBanner();
+      expect(part(element, 'image').hidden).toBe(false);
+    });
 
-      // Switch to desktop layout
-      element.isDesktopVersion = true;
+    it('should reflect show-copy-mobile from the property', async function () {
+      render(template({ copy: 'Copy' }), document.body);
+      const element = await getBanner();
+      expect(element.hasAttribute('show-copy-mobile')).toBe(false);
+      element.showCopyMobile = true;
       await element.updateComplete;
-      expect(element.isDesktopVersion).toBe(true);
-      expect(
-        element.shadowRoot?.querySelector('.banner-wrapper slot[name="cta"]')
-      ).toBeDefined();
+      expect(element.hasAttribute('show-copy-mobile')).toBe(true);
+      element.showCopyMobile = false;
+      await element.updateComplete;
+      expect(element.hasAttribute('show-copy-mobile')).toBe(false);
+    });
+
+    it('should hide a region again when its slot is emptied', async function () {
+      render(template({ cta: 'Learn more' }), document.body);
+      const element = await getBanner();
+      expect(part(element, 'cta').hidden).toBe(false);
+      element.querySelector('[slot="cta"]')!.remove();
+      await new Promise((resolve) => setTimeout(resolve));
+      await element.updateComplete;
+      expect(part(element, 'cta').hidden).toBe(true);
     });
   });
 
