@@ -1,11 +1,10 @@
 /**
-* Copyright IBM Corp. 2016, 2024
+* Copyright IBM Corp. 2016, 2026
 *
 * This source code is licensed under the Apache-2.0 license found in the
 * LICENSE file in the root directory of this source tree.
 */
 
-@use '@carbon/styles/scss/breakpoint' as *;
 @use '@carbon/styles/scss/colors' as *;
 @use '@carbon/styles/scss/config' as *;
 @use '@carbon/styles/scss/motion' as *;
@@ -34,11 +33,7 @@
     }
 
     .#{$prefix}--btn {
-      inline-size: 100%;
-      max-inline-size: 100%;
-      transition: all $duration-fast-01 motion(entrance, productive), width 0s,
-        height 0s;
-      word-break: break-word;
+      transition: all $duration-fast-01 motion(entrance, productive);
 
       @media print {
         display: block;
@@ -71,28 +66,13 @@
         }
       }
     }
-
-    .#{$prefix}--btn--multiline {
-      align-items: start;
-    }
   }
 
   :host(#{$c4d-prefix}-button-group),
   :host(#{$c4d-prefix}-leadspace-block-cta) {
-    --#{$c4d-prefix}--button-group--item-count: 3;
-
-    display: grid;
-    grid-auto-rows: 1fr;
-    grid-gap: $spacing-05;
-    grid-template-columns: 1fr;
-
-    @include breakpoint(md) {
-      display: inline-grid;
-      grid-template-columns: repeat(
-        var(--#{$c4d-prefix}--button-group--item-count),
-        1fr
-      );
-    }
+    display: flex;
+    flex-wrap: wrap;
+    gap: $spacing-05;
 
     @media print {
       display: block;
@@ -109,6 +89,5 @@
     }
 
     display: flex;
-    inline-size: 100%;
   }
 }

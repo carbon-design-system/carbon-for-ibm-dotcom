@@ -40,10 +40,6 @@ class C4DButtonGroup extends StableSelectorMixin(LitElement) {
       );
     });
 
-    const { customPropertyItemCount } = this
-      .constructor as typeof C4DButtonGroup;
-    this.style.setProperty(customPropertyItemCount, String(childItems.length));
-
     const update = new CustomEvent(`${c4dPrefix}-button-group-update`, {
       bubbles: true,
       cancelable: true,
@@ -60,13 +56,6 @@ class C4DButtonGroup extends StableSelectorMixin(LitElement) {
   connectedCallback() {
     super.connectedCallback();
     this.setAttribute('role', 'list');
-  }
-
-  /**
-   * The CSS custom property name for the live button group item count.
-   */
-  static get customPropertyItemCount() {
-    return `--${c4dPrefix}--button-group--item-count`;
   }
 
   /**
