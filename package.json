@@ -26,6 +26,7 @@
     "test": "yarn test:unit && yarn test:a11y",
     "test:a11y": "yarn lerna run --stream --prefix test:a11y",
     "test:unit": "cross-env BABEL_ENV=test jest",
+    "update:carbon-v12-prereleases": "node tasks/update-carbon-v12-prereleases.js",
     "prepare": "husky install"
   },
   "devDependencies": {
