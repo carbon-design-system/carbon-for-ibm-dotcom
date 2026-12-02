@@ -109,6 +109,25 @@ $xlg-12-column-upper-bound: ($max-breakpoint-width - 0.02) * math.div(12, 16);
     flex: 0 0 auto;
   }
 
+  // Date and time rows. Gaps from the Figma spec: 4px between rows, 8px
+  // between the icon and its text.
+  .banner-details {
+    display: flex;
+    flex-direction: column;
+    gap: $spacing-02;
+  }
+
+  .banner-detail {
+    display: flex;
+    align-items: center;
+    gap: $spacing-03;
+  }
+
+  .banner-detail-icon {
+    flex-shrink: 0;
+    fill: currentColor;
+  }
+
   .banner-content {
     @include breakpoint(lg) {
       flex: 1 1 auto;

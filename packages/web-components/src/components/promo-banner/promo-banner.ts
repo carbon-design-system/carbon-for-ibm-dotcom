@@ -9,6 +9,9 @@
 
 import { LitElement, html } from 'lit';
 import { customElement, property, state } from 'lit/decorators.js';
+import iconLoader from '@carbon/web-components/es/globals/internal/icon-loader.js';
+import Calendar16 from '@carbon/icons/es/calendar/16.js';
+import Time16 from '@carbon/icons/es/time/16.js';
 import styles from './promo-banner.scss';
 import settings from '@carbon/ibmdotcom-utilities/es/utilities/settings/settings.js';
 
@@ -17,7 +20,7 @@ const { stablePrefix: c4dPrefix } = settings;
 /**
  * Named slots whose wrapper is hidden while they're empty.
  */
-type OptionalSlot = 'image' | 'tag' | 'copy' | 'details' | 'cta';
+type OptionalSlot = 'image' | 'tag' | 'copy' | 'date' | 'time' | 'cta';
 
 /**
  * The Promo Banner component.
@@ -29,7 +32,8 @@ type OptionalSlot = 'image' | 'tag' | 'copy' | 'details' | 'cta';
  * @slot tag - A read-only tag shown before the content. Takes precedence over `image`.
  * @slot image - An image shown before the content from the `lg` breakpoint up.
  * @slot copy - Supporting copy. Hidden below `lg` unless `show-copy-mobile` is set.
- * @slot details - Event details, e.g. date and time.
+ * @slot date - The event date, shown with a calendar icon.
+ * @slot time - The event time, shown with a clock icon.
  * @slot cta - The call to action. Use a tertiary (outline) button.
  * @csspart wrapper - The banner container.
  * @csspart tag - The tag container.
@@ -37,7 +41,9 @@ type OptionalSlot = 'image' | 'tag' | 'copy' | 'details' | 'cta';
  * @csspart body - The padded container around the tag, content, details and CTA.
  * @csspart content - The heading/copy container.
  * @csspart copy - The supporting copy container.
- * @csspart details - The event details container.
+ * @csspart details - The container around the date and time rows.
+ * @csspart date - The date row (icon and slot).
+ * @csspart time - The time row (icon and slot).
  * @csspart cta - The CTA container.
  */
 @customElement(`${c4dPrefix}-promo-banner`)
@@ -54,7 +60,8 @@ class C4DPromoBanner extends LitElement {
     image: false,
     tag: false,
     copy: false,
-    details: false,
+    date: false,
+    time: false,
     cta: false,
   };
 
@@ -77,7 +84,7 @@ class C4DPromoBanner extends LitElement {
   }
 
   render() {
-    const { image, tag, copy, details, cta } = this._filledSlots;
+    const { image, tag, copy, date, time, cta } = this._filledSlots;
 
     return html`
       <div
@@ -97,8 +104,21 @@ class C4DPromoBanner extends LitElement {
               <slot name="copy"></slot>
             </div>
           </div>
-          <div class="banner-details" ?hidden=${!details} part="details">
-            <slot name="details"></slot>
+          <div class="banner-details" ?hidden=${!date && !time} part="details">
+            <div class="banner-detail" ?hidden=${!date} part="date">
+              ${iconLoader(Calendar16, {
+                class: 'banner-detail-icon',
+                'aria-hidden': 'true',
+              })}
+              <slot name="date"></slot>
+            </div>
+            <div class="banner-detail" ?hidden=${!time} part="time">
+              ${iconLoader(Time16, {
+                class: 'banner-detail-icon',
+                'aria-hidden': 'true',
+              })}
+              <slot name="time"></slot>
+            </div>
           </div>
           <div class="banner-cta" ?hidden=${!cta} part="cta">
             <slot name="cta"></slot>

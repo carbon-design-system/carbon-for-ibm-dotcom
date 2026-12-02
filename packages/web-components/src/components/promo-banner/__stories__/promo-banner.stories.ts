@@ -125,14 +125,8 @@ export const Default = (args) => {
         : ''}
       ${unsafeHTML(heading)}
       ${body ? html`<div slot="copy">${unsafeHTML(body)}</div>` : ''}
-      ${date || time
-        ? html`
-            <div slot="details">
-              ${date ? html`<div>${date}</div>` : ''}
-              ${time ? html`<div>${time}</div>` : ''}
-            </div>
-          `
-        : ''}
+      ${date ? html`<span slot="date">${date}</span>` : ''}
+      ${time ? html`<span slot="time">${time}</span>` : ''}
       ${cta
         ? html`
             <c4d-button-cta

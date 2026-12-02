@@ -22,7 +22,8 @@ The banner itself isn't interactive; the slotted CTA is the only link.
 | `tag`     | A read-only tag shown before the content. Takes precedence over `image`.           |
 | `image`   | An image shown before the content from the `lg` breakpoint up.                     |
 | `copy`    | Supporting copy. Hidden below `lg` unless the `show-copy-mobile` attribute is set. |
-| `details` | Event details, e.g. date and time.                                                 |
+| `date`    | The event date. The banner adds a calendar icon.                                   |
+| `time`    | The event time. The banner adds a clock icon.                                      |
 | `cta`     | The call to action. Use a tertiary (outline) button.                               |
 
 ```html
@@ -30,7 +31,8 @@ The banner itself isn't interactive; the slotted CTA is the only link.
   <cds-tag slot="tag" type="gray" size="sm">Webinar</cds-tag>
   <h5>Agents that resolve, not just respond</h5>
   <p slot="copy">See how AI agents take action in customer care.</p>
-  <div slot="details">Oct 23, 2026 · 9:00 AM ET</div>
+  <span slot="date">Oct 23, 2026</span>
+  <span slot="time">9:00 AM ET</span>
   <c4d-button-cta slot="cta" kind="tertiary" href="https://example.com"
     >Learn more</c4d-button-cta
   >
