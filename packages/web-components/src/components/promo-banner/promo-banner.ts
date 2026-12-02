@@ -34,6 +34,7 @@ type OptionalSlot = 'image' | 'tag' | 'copy' | 'details' | 'cta';
  * @csspart wrapper - The banner container.
  * @csspart tag - The tag container.
  * @csspart image - The image container.
+ * @csspart body - The padded container around the tag, content, details and CTA.
  * @csspart content - The heading/copy container.
  * @csspart copy - The supporting copy container.
  * @csspart details - The event details container.
@@ -83,23 +84,25 @@ class C4DPromoBanner extends LitElement {
         class="banner-wrapper"
         part="wrapper"
         @slotchange=${this._handleSlotChange}>
-        <div class="banner-tag" ?hidden=${!tag} part="tag">
-          <slot name="tag"></slot>
-        </div>
         <div class="banner-image" ?hidden=${!image || tag} part="image">
           <slot name="image"></slot>
         </div>
-        <div class="banner-content" part="content">
-          <slot></slot>
-          <div class="banner-copy" ?hidden=${!copy} part="copy">
-            <slot name="copy"></slot>
+        <div class="banner-body" part="body">
+          <div class="banner-tag" ?hidden=${!tag} part="tag">
+            <slot name="tag"></slot>
           </div>
-        </div>
-        <div class="banner-details" ?hidden=${!details} part="details">
-          <slot name="details"></slot>
-        </div>
-        <div class="banner-cta" ?hidden=${!cta} part="cta">
-          <slot name="cta"></slot>
+          <div class="banner-content" part="content">
+            <slot></slot>
+            <div class="banner-copy" ?hidden=${!copy} part="copy">
+              <slot name="copy"></slot>
+            </div>
+          </div>
+          <div class="banner-details" ?hidden=${!details} part="details">
+            <slot name="details"></slot>
+          </div>
+          <div class="banner-cta" ?hidden=${!cta} part="cta">
+            <slot name="cta"></slot>
+          </div>
         </div>
       </div>
     `;

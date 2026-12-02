@@ -37,13 +37,49 @@ $xlg-12-column-upper-bound: ($max-breakpoint-width - 0.02) * math.div(12, 16);
   .banner-wrapper {
     display: flex;
     overflow: hidden;
-    flex-direction: column;
-    align-items: flex-start;
     border-radius: $border-radius-16;
     background-color: $layer;
     color: $text-primary;
+  }
+
+  // The image sits outside the padded body, so it reaches the banner's start,
+  // top and bottom edges without negative margins.
+  .banner-image {
+    // Only shown from lg up.
+    display: none;
+
+    @include breakpoint(lg) {
+      position: relative;
+      display: block;
+      flex: 0 0 auto;
+      // Figma's breakpoint table gives 240px at lg, 288px at xlg and 336px at
+      // max. A full-width banner is 1024px, 1280px and 1536px wide at those
+      // breakpoints, so 22.5% gives exactly 288px at xlg, and the clamp keeps
+      // lg at 240px and max at 336px. In between, the image scales smoothly.
+      inline-size: clamp(15rem, 22.5%, 21rem);
+
+      /* stylelint-disable-next-line scss/at-rule-no-unknown */
+      @container promo-banner (inline-size <= #{$lg-12-column-upper-bound}) {
+        display: none;
+      }
+    }
+
+    @include breakpoint(xlg) {
+      /* stylelint-disable-next-line scss/at-rule-no-unknown */
+      @container promo-banner (inline-size <= #{$xlg-12-column-upper-bound}) {
+        display: none;
+      }
+    }
+  }
+
+  .banner-body {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    align-items: flex-start;
     // Vertical rhythm of the stacked (below lg) layout.
     gap: $spacing-05;
+    min-inline-size: 0;
     padding-block: $spacing-06;
     padding-inline: $spacing-06;
 
@@ -55,43 +91,6 @@ $xlg-12-column-upper-bound: ($max-breakpoint-width - 0.02) * math.div(12, 16);
       flex-direction: row;
       align-items: center;
       gap: $spacing-06;
-    }
-  }
-
-  .banner-image {
-    // Only shown from lg up.
-    display: none;
-
-    @include breakpoint(lg) {
-      position: relative;
-      display: block;
-      flex: 0 0 auto;
-      align-self: stretch;
-      // Image widths from the Figma breakpoint table: 240px at lg, 288px at
-      // xlg, 336px at max.
-      inline-size: 15rem;
-      // The image bleeds to the banner's start, top and bottom edges, so it
-      // cancels the wrapper's padding on those sides.
-      margin-block: calc(-1 * #{$spacing-06});
-      margin-inline-start: calc(-1 * #{$spacing-07});
-
-      /* stylelint-disable-next-line scss/at-rule-no-unknown */
-      @container promo-banner (inline-size <= #{$lg-12-column-upper-bound}) {
-        display: none;
-      }
-    }
-
-    @include breakpoint(xlg) {
-      inline-size: 18rem;
-
-      /* stylelint-disable-next-line scss/at-rule-no-unknown */
-      @container promo-banner (inline-size <= #{$xlg-12-column-upper-bound}) {
-        display: none;
-      }
-    }
-
-    @include breakpoint(max) {
-      inline-size: 21rem;
     }
   }
 
