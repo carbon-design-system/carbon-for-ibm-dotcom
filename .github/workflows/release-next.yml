@@ -1,4 +1,4 @@
-name: Release
+name: Release Next
 
 on:
   workflow_dispatch:
@@ -9,6 +9,14 @@ on:
         description: "DRY RUN: runs whithout the --yes flag. Meaning nothing will be published"
         type: boolean
 
+  pull_request:
+    branches: [next]
+    types: [closed]
+    inputs:
+      dry-run:
+
+
+
 
 
 concurrency:
@@ -17,6 +25,7 @@ concurrency:
 
 jobs:
   release:
+    if: github.event_name == 'workflow_dispatch' || github.event.pull_request.merged == true
     runs-on: ubuntu-latest
     permissions:
       id-token: write
@@ -24,6 +33,7 @@ jobs:
     timeout-minutes: 60
     env:
       GH_TOKEN: ${{ secrets.MERGE_ACTION }}
+      DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && github.event.inputs.dry-run}}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -40,6 +50,6 @@ jobs:
       - name: Set NPM token
         run: |
           echo "//registry.npmjs.org/:_authToken=${{ secrets.CARBON_BOT_NPM_TOKEN }}" >> .npmrc
-      - name: Publish minor release of packages
+      - name: Publish release of packages
         run: |
-          ./node_modules/.bin/lerna publish premajor --conventional-graduate --no-private --force-publish ${{ github.event.inputs.dry-run && '' || '--yes' }}
+          ./node_modules/.bin/lerna publish premajor --conventional-graduate --no-private --force-publish ${{ env.DRY_RUN == 'true' && '' || '--yes' }}
