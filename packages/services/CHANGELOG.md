@@ -3,6 +3,17 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [3.0.0-alpha.0](https://github.com/carbon-design-system/carbon-for-ibm-dotcom/compare/@carbon/ibmdotcom-services@2.60.0...@carbon/ibmdotcom-services@3.0.0-alpha.0) (2026-12-03)
+
+
+### Features
+
+* **web-components:** migrate to Lit 3 and @carbon/web-components v3 (Carbon v12 alphas) ([#12711](https://github.com/carbon-design-system/carbon-for-ibm-dotcom/issues/12711)) ([4aa7c64](https://github.com/carbon-design-system/carbon-for-ibm-dotcom/commit/4aa7c64a4a046d307a11f1e1a55a03ea4e6b1ae0))
+
+
+
+
+
 # [2.61.0](https://github.com/carbon-design-system/carbon-for-ibm-dotcom/compare/@carbon/ibmdotcom-services@2.60.0...@carbon/ibmdotcom-services@2.61.0) (2026-11-17)
 
 **Note:** Version bump only for package @carbon/ibmdotcom-services
