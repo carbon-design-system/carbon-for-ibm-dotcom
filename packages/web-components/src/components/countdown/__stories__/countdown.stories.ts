@@ -97,7 +97,7 @@ export const InPromoBanner = (args) => {
           srcset="https://fpoimg.com/400x400?&bg_color=53ee96&text_color=161616"></c4d-image-item>
       </c4d-image>
       <h5>${Template(args)}</h5>
-      <p>Optional short body text</p>
+      <p slot="copy">Optional short body text</p>
       <c4d-button-cta
         cta-type="local"
         kind="tertiary"

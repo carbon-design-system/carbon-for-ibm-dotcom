@@ -12,6 +12,33 @@ import '../index.ts';
 
 <Description markdown={`${cdnJs({ components: ['promo-banner'] })}`} />
 
+## Slots
+
+The banner itself isn't interactive; the slotted CTA is the only link.
+
+| Slot      | Description                                                                        |
+| --------- | ---------------------------------------------------------------------------------- |
+| (default) | The heading (and, for backwards compatibility, any body copy).                     |
+| `tag`     | A read-only tag shown before the content. Takes precedence over `image`.           |
+| `image`   | An image shown before the content from the `lg` breakpoint up.                     |
+| `copy`    | Supporting copy. Hidden below `lg` unless the `show-copy-mobile` attribute is set. |
+| `date`    | The event date. The banner adds a calendar icon.                                   |
+| `time`    | The event time. The banner adds a clock icon.                                      |
+| `cta`     | The call to action. Use a tertiary (outline) button.                               |
+
+```html
+<c4d-promo-banner>
+  <cds-tag slot="tag" type="gray" size="sm">Webinar</cds-tag>
+  <h5>Agents that resolve, not just respond</h5>
+  <p slot="copy">See how AI agents take action in customer care.</p>
+  <span slot="date">Oct 23, 2026</span>
+  <span slot="time">9:00 AM ET</span>
+  <c4d-button-cta slot="cta" kind="tertiary" href="https://example.com"
+    >Learn more</c4d-button-cta
+  >
+</c4d-promo-banner>
+```
+
 ### `<c4d-promo-banner>` attributes, properties, and events
 
 <Props of="c4d-promo-banner" />

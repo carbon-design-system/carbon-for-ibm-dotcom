@@ -8,153 +8,124 @@
  */
 
 import { LitElement, html } from 'lit';
-import { customElement, queryAssignedNodes, state } from 'lit/decorators.js';
-import { classMap } from 'lit/directives/class-map.js';
-import { baseFontSize, breakpoints } from '@carbon/layout';
+import { customElement, property, state } from 'lit/decorators.js';
+import iconLoader from '@carbon/web-components/es/globals/internal/icon-loader.js';
+import Calendar16 from '@carbon/icons/es/calendar/16.js';
+import Time16 from '@carbon/icons/es/time/16.js';
 import styles from './promo-banner.scss';
 import settings from '@carbon/ibmdotcom-utilities/es/utilities/settings/settings.js';
-import CTAMixin, { CTAMixinImpl } from '../../component-mixins/cta/cta';
-import ifNonEmpty from '@carbon/web-components/es/globals/directives/if-non-empty';
-import { CTA_TYPE } from '../cta/defs';
 
 const { stablePrefix: c4dPrefix } = settings;
 
-const breakpoint = parseFloat(breakpoints.lg.width) * baseFontSize;
-const layoutBreakpoint = window.matchMedia(`(min-width: ${breakpoint}px)`);
+/**
+ * Named slots whose wrapper is hidden while they're empty.
+ */
+type OptionalSlot = 'image' | 'tag' | 'copy' | 'date' | 'time' | 'cta';
 
 /**
  * The Promo Banner component.
+ *
+ * The banner itself isn't interactive: the slotted CTA is the only link.
+ *
  * @element c4d-promo-banner
+ * @slot - The heading (and, for backwards compatibility, any body copy).
+ * @slot tag - A read-only tag shown before the content. Takes precedence over `image`.
+ * @slot image - An image shown before the content from the `lg` breakpoint up.
+ * @slot copy - Supporting copy. Hidden below `lg` unless `show-copy-mobile` is set.
+ * @slot date - The event date, shown with a calendar icon.
+ * @slot time - The event time, shown with a clock icon.
+ * @slot cta - The call to action. Use a tertiary (outline) button.
+ * @csspart wrapper - The banner container.
+ * @csspart tag - The tag container.
+ * @csspart image - The image container.
+ * @csspart body - The padded container around the tag, content, details and CTA.
+ * @csspart content - The heading/copy container.
+ * @csspart copy - The supporting copy container.
+ * @csspart details - The container around the date and time rows.
+ * @csspart date - The date row (icon and slot).
+ * @csspart time - The time row (icon and slot).
+ * @csspart cta - The CTA container.
  */
 @customElement(`${c4dPrefix}-promo-banner`)
-class C4DPromoBanner extends CTAMixin(LitElement) {
+class C4DPromoBanner extends LitElement {
+  /**
+   * Show the `copy` slot below the `lg` breakpoint. Off by default, per the
+   * Carbon v12 spec (mobile shows the heading, details and CTA only).
+   */
+  @property({ type: Boolean, reflect: true, attribute: 'show-copy-mobile' })
+  showCopyMobile = false;
+
   @state()
-  isDesktopVersion = layoutBreakpoint.matches;
-
-  @queryAssignedNodes({ slot: 'image', flatten: false })
-  slottedImage;
-
-  @queryAssignedNodes({ slot: 'cta', flatten: false })
-  slottedCta;
-
-  handleSlotChange = (e) => {
-    // Needed for a real reason: `_renderDesktopLayout()` reads the slotted
-    // image/CTA through `queryAssignedNodes` and `querySelector`, which are not
-    // reactive fields, so a slot change does not schedule a render on its own.
-    this.requestUpdate();
-
-    const slotname = e?.target?.name ?? '';
-
-    if (slotname === 'cta') {
-      this.harvestCtaProps();
-    }
+  private _filledSlots: Record<OptionalSlot, boolean> = {
+    image: false,
+    tag: false,
+    copy: false,
+    date: false,
+    time: false,
+    cta: false,
   };
 
-  connectedCallback() {
-    super.connectedCallback();
-    this.harvestCtaProps();
-  }
-
-  firstUpdated() {
-    layoutBreakpoint.addEventListener('change', (e) => {
-      this.isDesktopVersion = e.matches;
-      this.harvestCtaProps();
-    });
-    this.harvestCtaProps();
-  }
-
-  harvestCtaProps() {
-    const slotted_cta = this.querySelector('[slot="cta"]');
-
-    if (slotted_cta) {
-      const { _linkNode, ctaType, disabled, download, href, target } =
-        slotted_cta as CTAMixinImpl;
-
-      this._linkNode = _linkNode;
-      this.ctaType =
-        ctaType ||
-        (slotted_cta.getAttribute('cta-type') as CTA_TYPE) ||
-        CTA_TYPE.REGULAR;
-      this.disabled = disabled ?? slotted_cta.hasAttribute('disabled');
-      this.download = download || slotted_cta.getAttribute('download') || '';
-      this.href = href || slotted_cta.getAttribute('href') || '';
-      this.target = target || slotted_cta.getAttribute('target') || '';
+  private _handleSlotChange({ target }: Event) {
+    const slot = target as HTMLSlotElement;
+    const name = slot.name as OptionalSlot;
+    if (!name || !(name in this._filledSlots)) {
       return;
     }
-
-    this._linkNode = undefined;
-    this.ctaType = '' as CTA_TYPE;
-    this.disabled = false;
-    this.download = '';
-    this.href = '';
-    this.target = '';
+    const filled = slot
+      .assignedNodes()
+      .some(
+        (node) =>
+          node.nodeType === Node.ELEMENT_NODE ||
+          Boolean(node.textContent?.trim())
+      );
+    if (filled !== this._filledSlots[name]) {
+      this._filledSlots = { ...this._filledSlots, [name]: filled };
+    }
   }
 
-  _renderMobileLayout() {
-    const { href, disabled, target, download, innerText } = this;
-
-    const classes = {
-      'banner-wrapper': true,
-      'no-cta': !href,
-    };
-
-    return html`
-      <div class="${classMap(classes)}" part="wrapper">
-        <div class="banner-content" aria-hidden=${true} part="content">
-          <slot></slot>
-        </div>
-        ${href
-          ? html`
-              <a
-                class="banner-cta"
-                href=${href}
-                ?disabled=${ifNonEmpty(disabled)}
-                target=${ifNonEmpty(target)}
-                download=${ifNonEmpty(download)}
-                aria-label=${innerText}
-                part="cta">
-                <span class="banner-cta-icon" part="icon">
-                  ${this._renderIcon()}
-                </span>
-              </a>
-            `
-          : ''}
-      </div>
-    `;
-  }
-
-  _renderDesktopLayout() {
-    const hasImage = Boolean(
-      this.slottedImage?.length || this.querySelector('[slot="image"]')
-    );
-    const hasCta = Boolean(
-      this.slottedCta?.length || this.querySelector('[slot="cta"]')
-    );
+  render() {
+    const { image, tag, copy, date, time, cta } = this._filledSlots;
 
     return html`
       <div
         class="banner-wrapper"
-        @slotchange=${this.handleSlotChange}
-        part="wrapper">
-        <div class="banner-image" ?hidden=${!hasImage} part="image">
+        part="wrapper"
+        @slotchange=${this._handleSlotChange}>
+        <div class="banner-image" ?hidden=${!image || tag} part="image">
           <slot name="image"></slot>
         </div>
-        <div class="banner-content" part="content">
-          <slot></slot>
-        </div>
-        <div class="banner-cta" ?hidden=${!hasCta} part="cta">
-          <slot name="cta"></slot>
+        <div class="banner-body" part="body">
+          <div class="banner-tag" ?hidden=${!tag} part="tag">
+            <slot name="tag"></slot>
+          </div>
+          <div class="banner-content" part="content">
+            <slot></slot>
+            <div class="banner-copy" ?hidden=${!copy} part="copy">
+              <slot name="copy"></slot>
+            </div>
+          </div>
+          <div class="banner-details" ?hidden=${!date && !time} part="details">
+            <div class="banner-detail" ?hidden=${!date} part="date">
+              ${iconLoader(Calendar16, {
+                class: 'banner-detail-icon',
+                'aria-hidden': 'true',
+              })}
+              <slot name="date"></slot>
+            </div>
+            <div class="banner-detail" ?hidden=${!time} part="time">
+              ${iconLoader(Time16, {
+                class: 'banner-detail-icon',
+                'aria-hidden': 'true',
+              })}
+              <slot name="time"></slot>
+            </div>
+          </div>
+          <div class="banner-cta" ?hidden=${!cta} part="cta">
+            <slot name="cta"></slot>
+          </div>
         </div>
       </div>
     `;
-  }
-
-  render() {
-    const { isDesktopVersion } = this;
-
-    return isDesktopVersion
-      ? this._renderDesktopLayout()
-      : this._renderMobileLayout();
   }
 
   static get styles() {
