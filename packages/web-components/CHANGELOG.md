@@ -3,6 +3,14 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [3.0.0-alpha.1](https://github.com/carbon-design-system/carbon-for-ibm-dotcom/compare/@carbon/ibmdotcom-web-components@3.0.0-alpha.0...@carbon/ibmdotcom-web-components@3.0.0-alpha.1) (2026-12-07)
+
+**Note:** Version bump only for package @carbon/ibmdotcom-web-components
+
+
+
+
+
 # [3.0.0-alpha.0](https://github.com/carbon-design-system/carbon-for-ibm-dotcom/compare/@carbon/ibmdotcom-web-components@2.63.1...@carbon/ibmdotcom-web-components@3.0.0-alpha.0) (2026-12-03)
 
 
