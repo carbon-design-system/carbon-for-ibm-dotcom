@@ -2134,8 +2134,9 @@ API issue (unrelated to our code).
 Script unchanged:
 `yarn upgrade-interactive @carbon/web-components @carbon/icon-helpers @carbon/icons --latest --exact`.
 All three packages remain in the dependency tree at their alpha pins. The
-`--latest` flag resolves to the npm `latest` tag (stable channel); alpha pins
-must be bumped manually by editing `package.json`. No change required.
+`--latest` flag resolves to the npm `latest` tag (stable channel); to bump the
+alpha pins, run `yarn update:carbon-v12-prereleases` (see
+`tasks/update-carbon-v12-prereleases.js`). No change required.
 
 #### Docs updated
 
