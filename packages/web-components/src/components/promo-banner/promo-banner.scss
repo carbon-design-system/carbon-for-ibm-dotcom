@@ -8,10 +8,11 @@
  */
 
 @use 'sass:math';
-@use '@carbon/ibmdotcom-styles/scss/globals/vars' as *;
 @use '@carbon/styles/scss/border-radius' as *;
 @use '@carbon/styles/scss/spacing' as *;
 @use '@carbon/styles/scss/theme' as *;
+@use '@carbon/ibmdotcom-styles/scss/globals/type' as *;
+@use '@carbon/ibmdotcom-styles/scss/globals/vars' as *;
 @use '@carbon/grid' as *;
 
 $xlg-breakpoint-width: map-get(map-get($grid-breakpoints, xlg), width);
@@ -59,14 +60,14 @@ $xlg-12-column-upper-bound: ($max-breakpoint-width - 0.02) * math.div(12, 16);
       inline-size: clamp(15rem, 22.5%, 21rem);
 
       /* stylelint-disable-next-line scss/at-rule-no-unknown */
-      @container promo-banner (inline-size <= #{$lg-12-column-upper-bound}) {
+      @container promo-banner (inline-size <=#{$lg-12-column-upper-bound}) {
         display: none;
       }
     }
 
     @include breakpoint(xlg) {
       /* stylelint-disable-next-line scss/at-rule-no-unknown */
-      @container promo-banner (inline-size <= #{$xlg-12-column-upper-bound}) {
+      @container promo-banner (inline-size <=#{$xlg-12-column-upper-bound}) {
         display: none;
       }
     }
