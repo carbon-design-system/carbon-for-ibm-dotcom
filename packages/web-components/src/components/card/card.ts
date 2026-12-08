@@ -97,6 +97,13 @@ class C4DCard extends CTAMixin(StableSelectorMixin(CDSLink)) {
   noPoster;
 
   /**
+   * Alt text for the video thumbnail drawn when there's no slotted image.
+   * Falls back to `videoName`.
+   */
+  @property({ attribute: 'thumbnail-alt' })
+  thumbnailAlt?: string;
+
+  /**
    * Handles `slotchange` event for slots other than the copy slot.
    */
   protected _handleSlotChange({ target }: Event) {
@@ -171,6 +178,7 @@ class C4DCard extends CTAMixin(StableSelectorMixin(CDSLink)) {
       ctaType,
       videoName,
       videoThumbnailUrl,
+      thumbnailAlt,
       _hasImage: hasImage,
       noPoster,
     } = this;
@@ -182,7 +190,7 @@ class C4DCard extends CTAMixin(StableSelectorMixin(CDSLink)) {
             <c4d-image
               class="${prefix}--card__video-thumbnail"
               part="video-thumbnail"
-              alt="${videoName}"
+              alt="${thumbnailAlt || videoName}"
               default-src="${videoThumbnailUrl
                 ? videoThumbnailUrl
                 : `https://cdnsecakmi.kaltura.com/p/1773841/thumbnail/entry_id/${this.href}/width/333`}">

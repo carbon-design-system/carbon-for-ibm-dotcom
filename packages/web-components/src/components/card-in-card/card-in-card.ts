@@ -28,7 +28,13 @@ const { prefix, stablePrefix: c4dPrefix } = settings;
 @customElement(`${c4dPrefix}-card-in-card`)
 class C4DCardInCard extends StableSelectorMixin(C4DCard) {
   protected _renderImage() {
-    const { ctaType, videoName, videoThumbnailUrl, _hasImage: hasImage } = this;
+    const {
+      ctaType,
+      videoName,
+      videoThumbnailUrl,
+      thumbnailAlt,
+      _hasImage: hasImage,
+    } = this;
     const pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
     const thumbnailWidth = Math.round((this.offsetWidth || 672) * pixelRatio);
     const fallbackThumbnailUrl = `https://cdnsecakmi.kaltura.com/p/1773841/thumbnail/entry_id/${this.href}/width/${thumbnailWidth}`;
@@ -38,7 +44,7 @@ class C4DCardInCard extends StableSelectorMixin(C4DCard) {
         ? undefined
         : html`
             <c4d-card-in-card-image
-              alt="${ifDefined(videoName)}"
+              alt="${ifDefined(thumbnailAlt || videoName)}"
               default-src="${videoThumbnailUrl || fallbackThumbnailUrl}"
               part="image">
             </c4d-card-in-card-image>
