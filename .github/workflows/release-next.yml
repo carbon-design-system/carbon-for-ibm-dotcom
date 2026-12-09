@@ -1,0 +1,53 @@
+name: Release Next
+
+on:
+  workflow_dispatch:
+    inputs:
+      publish:
+        required: true
+        default: true
+        description: "PUBLISH: runs with the --yes flag. Meaning the packages will be published. Otherwise it will be a dry run"
+        type: boolean
+
+  pull_request:
+    branches: [next]
+    types: [closed]
+
+
+
+
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  release:
+    if: github.event_name == 'workflow_dispatch' || github.event.pull_request.merged == true
+    runs-on: ubuntu-latest
+    permissions:
+      id-token: write
+      contents: write
+    timeout-minutes: 60
+    env:
+      GH_TOKEN: ${{ secrets.MERGE_ACTION }}
+      PUBLISH: ${{ github.event_name != 'workflow_dispatch' ||  github.event.inputs.publish }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: '0'
+          token: ${{ secrets.MERGE_ACTION }}
+      - name: Config github user
+        run: |
+          git config --global user.email "digdes@us.ibm.com"
+          git config --global user.name "ibmdotcom-bot"
+      - name: Install dependencies
+        run: yarn install
+      - name: Build project
+        run: yarn build
+      - name: Set NPM token;
+        run: |
+          echo "//registry.npmjs.org/:_authToken=${{ secrets.CARBON_BOT_NPM_TOKEN }}" >> .npmrc
+      - name: Publish release of packages
+        run: |
+          ./node_modules/.bin/lerna publish premajor --dist-tag next --conventional-prerelease --no-private --force-publish ${{ env.PUBLISH == 'true' && '--yes' || '--dry-run' }}
