@@ -7,6 +7,8 @@
 // LICENSE file in the root directory of this source tree.
 //
 
+@use '@carbon/layout/scss/generated/size' as *;
+@use '@carbon/styles/scss/border-radius' as *;
 @use '@carbon/styles/scss/breakpoint' as *;
 @use '@carbon/styles/scss/config' as *;
 @use '@carbon/styles/scss/motion' as *;
@@ -96,7 +98,7 @@
     }
 
     .#{$prefix}--carousel__navigation {
-      @include type-style('body-02');
+      @include type-style('body-01');
 
       display: flex;
       align-items: center;
@@ -108,11 +110,15 @@
       margin-block-start: $spacing-05;
     }
 
+    // v12: round 24px controls with a 16px chevron. Set the radius through
+    // Carbon's button-radius hook rather than overriding border-radius.
     .#{$prefix}--btn.#{$prefix}--carousel__navigation__btn {
+      --#{$prefix}-button-radius: #{$border-radius-max};
+
       padding: 0;
-      block-size: $spacing-09;
-      inline-size: $spacing-09;
-      min-block-size: $spacing-09;
+      block-size: $size-xs;
+      inline-size: $size-xs;
+      min-block-size: $size-xs;
 
       svg {
         margin: auto;
@@ -144,7 +150,7 @@
 }
 
 :host(#{$c4d-prefix}-carousel[dir='rtl']) {
-  .#{$prefix}--btn.#{$c4d-prefix}--carousel__navigation__btn {
+  .#{$prefix}--btn.#{$prefix}--carousel__navigation__btn {
     svg {
       transform: rotate(180deg);
     }
