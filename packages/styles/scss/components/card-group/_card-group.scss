@@ -24,6 +24,7 @@
 @use '../card';
 @use '../image';
 @use '../link-with-icon';
+@use '@carbon/styles/scss/border-radius' as *;
 
 @mixin card-group {
   :host(#{$c4d-prefix}-card-group) {
@@ -214,6 +215,185 @@
 
     @include breakpoint(md) {
       gap: 0 $spacing-05;
+      padding-block-start: $spacing-05;
+    }
+  }
+
+  // Horizontal track below `lg`
+  :host(#{$c4d-prefix}-card-group)[grid-mode='border'] {
+    gap: $spacing-05;
+    grid-auto-rows: 1fr;
+    padding-block-start: 0;
+
+    @include breakpoint-down('lg') {
+      @include scroll-snap-container;
+
+      display: flex;
+      flex-wrap: nowrap;
+      align-items: stretch;
+      inline-size: auto;
+      max-inline-size: none;
+      padding-inline: $spacing-05;
+      scroll-padding-inline: $spacing-05;
+      scrollbar-width: none;
+
+      &::-webkit-scrollbar {
+        display: none;
+      }
+    }
+  }
+
+  :host(#{$c4d-prefix}-card-group-item)[grid-mode='border'] {
+    @include breakpoint-down('lg') {
+      display: flex;
+      box-sizing: border-box;
+      // Medium: two full cards, then the preview.
+      flex: 0 0 calc((100% - #{$spacing-05 + $spacing-07}) / 2);
+      flex-direction: column;
+      align-self: stretch;
+      block-size: auto;
+      min-inline-size: 0;
+      scroll-snap-align: start;
+    }
+
+    @include breakpoint-down('md') {
+      // Small: one full card, then the preview.
+      flex-basis: calc(100% - #{$spacing-07});
+    }
+
+    // Static card surface: 8px radius clips the content, the 1px border sits
+    // inside. Reset everything the default grid-mode card adds (subgrid row
+    // span, tile outline, bottom margin) so rows and gaps come from the group.
+    .#{$prefix}--card {
+      display: flex;
+      overflow: hidden;
+      flex: 1 1 auto;
+      flex-direction: column;
+      border: 1px solid $border-subtle;
+      border-radius: $border-radius-08;
+      background-color: $layer-01;
+      cursor: default;
+      grid-row: auto;
+      margin-block-end: 0;
+      outline: none;
+    }
+
+    // `.cds--card` is repeated to beat the `color-scheme='light'` wrapper
+    // background so the card surface shows the `$layer-01` of the container.
+    .#{$prefix}--card .#{$prefix}--card__wrapper {
+      display: flex;
+      flex: 1 1 auto;
+      background-color: transparent;
+      min-block-size: 0;
+
+      &::before,
+      &::after {
+        display: none;
+      }
+    }
+
+    .#{$prefix}--card__content {
+      display: flex;
+      flex-direction: column;
+      padding: $spacing-06;
+    }
+
+    // Heading to paragraph (and tags) is 8px. Tags are default-slot children,
+    // so they flow after the paragraph inside the copy container.
+    .#{$prefix}--card__copy {
+      display: flex;
+      flex-direction: column;
+      gap: $spacing-03;
+      margin-block-end: 0;
+      max-inline-size: none;
+      padding-inline-end: 0;
+    }
+
+    // 16px before the optional link. The footer wrapper is removed (below) when
+    // there is no link, so the gap collapses with it.
+    .#{$prefix}--card__footer-wrapper {
+      padding-block-start: $spacing-05;
+    }
+
+    // The default static-card (`:not([href])`) rules have equal specificity,
+    // so scope these overrides to `:not([href])` to win regardless of order.
+    &:not([href]) {
+      ::slotted(#{$c4d-prefix}-card-heading) {
+        margin-block-end: $spacing-03;
+        padding-block-end: 0;
+      }
+
+      ::slotted(#{$c4d-prefix}-card-footer) {
+        margin-block-start: 0;
+      }
+
+      .#{$prefix}--card .#{$prefix}--card__copy {
+        margin-block-end: 0;
+      }
+    }
+
+    ::slotted([slot='image']) {
+      display: block;
+      overflow: hidden;
+      border-radius: $border-radius-02;
+    }
+
+    &:not(:has(#{$c4d-prefix}-card-footer, #{$c4d-prefix}-text-cta))
+      .#{$prefix}--card__footer-wrapper {
+      display: none;
+    }
+
+    // The link lives in the CTA's shadow root, which `::slotted()` can't reach,
+    // so stretch it through inherited custom properties (see `link-with-icon`).
+    // The icon then sits at the card's inline end, aligned with the copy inset.
+    --#{$c4d-prefix}--link-with-icon--display: flex;
+    --#{$c4d-prefix}--link-with-icon--inline-size: 100%;
+
+    ::slotted(#{$c4d-prefix}-text-cta) {
+      font-size: $spacing-05;
+    }
+
+    // AEM wraps the CTA in `<a slot="footer">`. A block-level (flex) link no
+    // longer blocks that anchor's underline from propagating to the label, so
+    // clear it; the CTA keeps its own hover and focus decoration.
+    ::slotted(a[slot='footer']) {
+      text-decoration: none;
+    }
+
+    // Eyebrow and heading use the full copy width. The shared `content-width`
+    // mixin (`100% - 32px`) is for full-bleed cards and would force extra
+    // wrapping inside the 24px card inset.
+    ::slotted(#{$c4d-prefix}-card-heading),
+    ::slotted(#{$c4d-prefix}-card-eyebrow) {
+      inline-size: 100%;
+      max-inline-size: none;
+    }
+
+    ::slotted(#{$c4d-prefix}-card-heading) {
+      margin-block-end: $spacing-03;
+      padding-block-end: 0;
+    }
+
+    ::slotted(#{$c4d-prefix}-card-eyebrow:empty) {
+      display: none;
+    }
+  }
+
+  // Media is inset 24px at the top and sides with a 16px gap to the copy. The
+  // AEM markup always renders the `slot="image"` wrapper, so only add the media
+  // padding when it actually contains media.
+  :host(
+      #{$c4d-prefix}-card-group-item[grid-mode='border']:has(
+          [slot='image'] > *,
+          #{$c4d-prefix}-image[slot='image']
+        )
+    ) {
+    .#{$prefix}--card__image-wrapper {
+      padding: $spacing-06 $spacing-06 0;
+      background: transparent;
+    }
+
+    .#{$prefix}--card__content {
       padding-block-start: $spacing-05;
     }
   }
