@@ -32,6 +32,7 @@ class C4DContentBlockCardStatic extends StableSelectorMixin(C4DContentBlock) {
     );
     cardGroupItems.forEach((e) => {
       (e as HTMLElement).setAttribute('color-scheme', 'light');
+      (e as HTMLElement).setAttribute('grid-mode', 'border');
     });
   }
 

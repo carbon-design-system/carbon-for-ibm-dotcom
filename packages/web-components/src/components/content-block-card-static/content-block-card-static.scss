@@ -1,5 +1,5 @@
 //
-// Copyright IBM Corp. 2020, 2023
+// Copyright IBM Corp. 2020, 2026
 //
 // This source code is licensed under the Apache-2.0 license found in the
 // LICENSE file in the root directory of this source tree.
@@ -8,6 +8,9 @@
 @use '@carbon/styles/scss/breakpoint' as *;
 @use '@carbon/styles/scss/spacing' as *;
 @use '@carbon/ibmdotcom-styles/scss/globals/vars' as *;
+@use '@carbon/ibmdotcom-styles/scss/globals/scroll-snap' as *;
+
+$static-card-gap: $spacing-05;
 
 :host(#{$c4d-prefix}-content-block-card-static) {
   display: block;
@@ -41,5 +44,30 @@
   ::slotted([slot='footer']) {
     inline-size: auto;
     margin-block-start: -$spacing-05;
+  }
+
+  // Large and up: equal-height rows from the card group grid (cards per row is
+  // set by the author). Medium and below: horizontal scroll-snap track with a
+  // peek of the next card. Items stay in authored order in the tab order.
+  ::slotted(#{$c4d-prefix}-card-group) {
+    gap: $static-card-gap;
+    grid-auto-rows: 1fr;
+    padding-block-start: 0;
+
+    @include breakpoint-down('lg') {
+      @include scroll-snap-container;
+
+      display: flex;
+      align-items: stretch;
+      inline-size: auto;
+      max-inline-size: none;
+      padding-inline: $spacing-05;
+      scroll-padding-inline: $spacing-05;
+      scrollbar-width: none;
+
+      &::-webkit-scrollbar {
+        display: none;
+      }
+    }
   }
 }

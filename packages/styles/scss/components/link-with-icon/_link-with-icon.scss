@@ -99,7 +99,11 @@
   :host(#{$c4d-prefix}-link-list-item-cta),
   :host(#{$c4d-prefix}-text-cta) {
     .#{$prefix}--link-with-icon.#{$prefix}--link-with-icon--inline-icon {
-      display: inline-block;
+      // Defaults keep the link sized to its content. A parent can set these
+      // custom properties (they inherit into the shadow root) to stretch the
+      // link, which pushes the icon to the inline end.
+      display: var(--#{$c4d-prefix}--link-with-icon--display, inline-block);
+      inline-size: var(--#{$c4d-prefix}--link-with-icon--inline-size, auto);
 
       &:hover {
         text-underline-position: under;

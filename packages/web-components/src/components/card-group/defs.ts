@@ -25,4 +25,9 @@ export enum GRID_MODE {
    * Condensed 1px border
    */
   CONDENSED = 'condensed',
+
+  /**
+   * Border grid mode for static cards
+   */
+  BORDER = 'border',
 }

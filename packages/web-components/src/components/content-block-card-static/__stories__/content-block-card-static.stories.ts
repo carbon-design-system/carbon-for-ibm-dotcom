@@ -8,6 +8,7 @@
  */
 
 import '../index';
+import '../../cta/text-cta';
 import '@carbon/web-components/es/components/tag/index.js';
 import { html } from 'lit';
 import ArrowRight20 from '@carbon/icons/es/arrow--right/20.js';
@@ -17,31 +18,61 @@ import iconLoader from '@carbon/web-components/es/globals/internal/icon-loader.j
 import readme from './README.stories.mdx';
 import textNullable from '../../../../.storybook/knob-text-nullable';
 
+// Items mirror the AEM `static-card` markup (eyebrow, heading, copy, tags and a
+// footer link wrapped in an anchor). AEM also sets `grid-mode="condensed"` on
+// each item and `grid-mode="narrow"` on the group; the content block overrides
+// both to `border`.
 const longHeadingCardGroupItem = html`
-  <c4d-card-group-item>
+  <c4d-card-group-item
+    color-scheme="light"
+    cta-type="local"
+    grid-mode="condensed">
+    <c4d-card-eyebrow>Eyebrow 25/35 characters</c4d-card-eyebrow>
     <c4d-card-heading
       >Nunc convallis lobortis Nunc convallis lobortis Nunc convallis
       lobortis</c4d-card-heading
     >
-    <div>
-      <cds-tag>Most popular</cds-tag>
-    </div>
     <p>
       Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aenean et
       ultricies est. Mauris iaculis eget dolor nec hendrerit. Phasellus at elit
       sollicitudin, sodales nulla quis, consequat libero.
     </p>
+    <div>
+      <cds-tag>Most popular</cds-tag>
+    </div>
+    <a slot="footer" href="https://example.com">
+      <c4d-text-cta
+        slot="footer"
+        cta-type="local"
+        href="https://example.com"
+        icon-placement="right"
+        >Link 25/35 characters</c4d-text-cta
+      >
+    </a>
   </c4d-card-group-item>
 `;
 
 const cardGroupItem = html`
-  <c4d-card-group-item cta-type="local">
+  <c4d-card-group-item
+    color-scheme="light"
+    cta-type="local"
+    grid-mode="condensed">
+    <c4d-card-eyebrow>Eyebrow 25/35 characters</c4d-card-eyebrow>
     <c4d-card-heading>Nunc convallis lobortis</c4d-card-heading>
     <p>
       Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aenean et
       ultricies est. Mauris iaculis eget dolor nec hendrerit. Phasellus at elit
       sollicitudin, sodales nulla quis, consequat libero.
     </p>
+    <a slot="footer" href="https://example.com">
+      <c4d-text-cta
+        slot="footer"
+        cta-type="local"
+        href="https://example.com"
+        icon-placement="right"
+        >Link 25/35 characters</c4d-text-cta
+      >
+    </a>
   </c4d-card-group-item>
 `;
 
@@ -51,7 +82,7 @@ export const Default = (args) => {
   return html`
     <c4d-content-block-card-static>
       <c4d-content-block-heading>${heading}</c4d-content-block-heading>
-      <c4d-card-group grid-mode="border">
+      <c4d-card-group grid-mode="narrow" cards-per-row="4">
         ${longHeadingCardGroupItem} ${cardGroupItem} ${cardGroupItem}
         ${cardGroupItem} ${cardGroupItem}
       </c4d-card-group>
@@ -72,7 +103,7 @@ export const Default = (args) => {
 };
 
 export default {
-  title: '',
+  title: 'Components/Content block card static',
   decorators: [
     (story) => html`
       <div class="cds--grid">
