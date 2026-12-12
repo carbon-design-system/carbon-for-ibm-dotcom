@@ -85,12 +85,9 @@
   :host(#{$c4d-prefix}-expressive-modal-close-button) {
     @extend .#{$prefix}--modal-close-button !optional;
 
-    .#{$prefix}--modal-close {
-      position: fixed;
-      z-index: 2;
-      inset-block-start: 0;
-      inset-inline-end: 0;
-    }
+    z-index: 2;
+    inset-block-start: 0;
+    inset-inline-end: 0;
   }
 
   :host(#{$c4d-prefix}-expressive-modal-heading),
