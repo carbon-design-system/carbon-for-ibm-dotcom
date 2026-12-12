@@ -34,16 +34,12 @@
       padding: $spacing-05;
       grid-template-rows: 1fr;
       min-block-size: $spacing-10 + $icon-size;
-
-      @include breakpoint(md) {
-        padding: $spacing-07;
-      }
     }
 
     .#{$prefix}--modal-content {
       display: grid;
+      padding: $spacing-05;
       grid-template-rows: auto 1fr auto;
-      padding-block-end: 0;
     }
 
     .#{$c4d-prefix}-ce--modal__header--with-body {
@@ -118,16 +114,8 @@
   }
 
   :host(#{$c4d-prefix}-expressive-modal)[expressive-size='full-width'] {
-    .#{$prefix}--modal-container {
-      padding: 0;
-    }
-
     .#{$prefix}--modal-content {
-      padding: $spacing-05;
-
-      @include breakpoint(md) {
-        padding: $spacing-07;
-      }
+      padding: 0;
     }
   }
 
