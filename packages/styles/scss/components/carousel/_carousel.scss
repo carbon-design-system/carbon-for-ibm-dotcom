@@ -8,7 +8,6 @@
 //
 
 @use '@carbon/layout/scss/generated/size' as *;
-@use '@carbon/styles/scss/border-radius' as *;
 @use '@carbon/styles/scss/breakpoint' as *;
 @use '@carbon/styles/scss/config' as *;
 @use '@carbon/styles/scss/motion' as *;
@@ -110,11 +109,8 @@
       margin-block-start: $spacing-05;
     }
 
-    // v12: round 24px controls with a 16px chevron. Set the radius through
-    // Carbon's button-radius hook rather than overriding border-radius.
+    // v12: 24px controls with a 16px chevron
     .#{$prefix}--btn.#{$prefix}--carousel__navigation__btn {
-      --#{$prefix}-button-radius: #{$border-radius-max};
-
       padding: 0;
       block-size: $size-xs;
       inline-size: $size-xs;
