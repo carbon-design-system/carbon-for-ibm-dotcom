@@ -158,7 +158,8 @@ class C4DCardGroup extends MediaQueryMixin(
     }
 
     //Setting grid mode to condensed in mobile in favor of scroll snap behavior
-    if (!this._isMediumOrGreater) {
+    //Border mode (static cards) has its own scroll track
+    if (!this._isMediumOrGreater && this.gridMode !== GRID_MODE.BORDER) {
       this.gridMode = GRID_MODE.CONDENSED;
     }
   }
