@@ -9,10 +9,9 @@ on:
         description: "PUBLISH: runs with the --yes flag. Meaning the packages will be published. Otherwise it will be a dry run"
         type: boolean
 
-  pull_request:
+  push:
     branches: [next]
-    types: [closed]
-
+    paths:  [ packages/** ]
 
 
 
@@ -23,7 +22,7 @@ concurrency:
 
 jobs:
   release:
-    if: github.event_name == 'workflow_dispatch' || github.event.pull_request.merged == true
+    if: github.event_name == 'workflow_dispatch' || ( github.event.forced == false && github.event.pusher.name != 'ibmdotcom-bot' )
     runs-on: ubuntu-latest
     permissions:
       id-token: write
