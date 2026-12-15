@@ -3,6 +3,17 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [3.0.0-alpha.4](https://github.com/carbon-design-system/carbon-for-ibm-dotcom/compare/@carbon/ibmdotcom-styles@3.0.0-alpha.3...@carbon/ibmdotcom-styles@3.0.0-alpha.4) (2026-12-15)
+
+
+### Features
+
+* **styles:** Adjust modal, lightbox, video-player for v12 ([#12741](https://github.com/carbon-design-system/carbon-for-ibm-dotcom/issues/12741)) ([964c13d](https://github.com/carbon-design-system/carbon-for-ibm-dotcom/commit/964c13d3a779257231fda74413692809c6a0c43f))
+
+
+
+
+
 # [3.0.0-alpha.3](https://github.com/carbon-design-system/carbon-for-ibm-dotcom/compare/@carbon/ibmdotcom-styles@3.0.0-alpha.2...@carbon/ibmdotcom-styles@3.0.0-alpha.3) (2026-12-15)
 
 

@@ -1,6 +1,6 @@
 {
   "name": "@carbon/ibmdotcom-web-components",
-  "version": "3.0.0-alpha.3",
+  "version": "3.0.0-alpha.4",
   "description": "Carbon for IBM.com Web Components",
   "license": "Apache-2.0",
   "exports": {
@@ -93,9 +93,9 @@
     "cypress:verify": "cypress verify"
   },
   "dependencies": {
-    "@carbon/ibmdotcom-services": "3.0.0-alpha.3",
-    "@carbon/ibmdotcom-styles": "3.0.0-alpha.3",
-    "@carbon/ibmdotcom-utilities": "3.0.0-alpha.3",
+    "@carbon/ibmdotcom-services": "3.0.0-alpha.4",
+    "@carbon/ibmdotcom-styles": "3.0.0-alpha.4",
+    "@carbon/ibmdotcom-utilities": "3.0.0-alpha.4",
     "@carbon/icons": "12.0.0-alpha.7",
     "@carbon/layout": "12.0.0-alpha.9",
     "@carbon/motion": "12.0.0-alpha.11",
