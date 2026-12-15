@@ -5,7 +5,7 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-@use 'sass:list';
+@use 'sass:math';
 
 @use '@carbon/styles/scss/breakpoint' as *;
 @use '@carbon/styles/scss/config' as *;
@@ -48,8 +48,8 @@
 
   :host(#{$c4d-prefix}-content-group-cards-item),
   .#{$prefix}--content-group-cards-item__col {
-    margin-block: list.slash($grid-gutter, 2);
-    padding-inline: list.slash($grid-gutter, 2);
+    margin-block: math.div($grid-gutter, 2);
+    padding-inline: math.div($grid-gutter, 2);
 
     &:focus {
       outline: none;
@@ -57,7 +57,7 @@
   }
 
   :host(#{$c4d-prefix}-content-group-cards-item) {
-    padding: list.slash($grid-gutter, 2);
+    padding: math.div($grid-gutter, 2);
     background: none;
   }
 }

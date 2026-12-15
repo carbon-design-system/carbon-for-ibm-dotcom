@@ -48,15 +48,6 @@
   .#{$c4d-prefix}--lightbox-media-viewer {
     color: $text-primary;
 
-    .#{$prefix}--modal-container {
-      @include breakpoint-down(md) {
-        padding: 0 $spacing-05;
-      }
-      .#{$prefix}--modal-content {
-        padding-inline-end: 0;
-      }
-    }
-
     .#{$c4d-prefix}--video-player {
       inline-size: 100%;
       .#{$c4d-prefix}--video-player__video-container {
