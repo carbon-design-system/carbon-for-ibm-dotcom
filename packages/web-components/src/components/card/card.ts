@@ -42,6 +42,7 @@ const slotExistencePropertyNames = {
   image: '_hasImage',
   pictogram: '_hasPictogram',
   eyebrow: '_hasEyebrow',
+  footer: '_hasFooter',
 };
 
 /**
@@ -93,6 +94,12 @@ class C4DCard extends CTAMixin(StableSelectorMixin(CDSLink)) {
   @state()
   protected _hasEyebrow = false;
 
+  /**
+   * `true` if there is footer content.
+   */
+  @state()
+  protected _hasFooter = false;
+
   @property({ attribute: 'no-poster', type: Boolean })
   noPoster;
 
@@ -113,6 +120,28 @@ class C4DCard extends CTAMixin(StableSelectorMixin(CDSLink)) {
       .some(
         (node) => node.nodeType !== Node.TEXT_NODE || node!.textContent!.trim()
       );
+
+    // When the footer slot is populated, propagate card-level properties to it.
+    // `updated()` only fires when card properties change, so if the footer is
+    // slotted in after the initial `updated()` call (the common case for
+    // declarative markup), it would never receive parentHref without this.
+    if (name === 'footer' && this.href) {
+      const { colorScheme, href, ctaType } = this;
+      const footer = this.querySelector(
+        (this.constructor as typeof C4DCard).selectorFooter
+      );
+      if (footer) {
+        const headingText = this.querySelector(
+          `${c4dPrefix}-card-heading`
+        )?.textContent;
+        const copyText = this.textContent;
+        (footer as C4DCardFooter).colorScheme = colorScheme;
+        (footer as C4DCardFooter).parentHref = href;
+        (footer as C4DCardFooter).ctaType = ctaType || CTA_TYPE.LOCAL;
+        (footer as C4DCardFooter).href = href;
+        (footer as C4DCardFooter).altAriaLabel = headingText || copyText;
+      }
+    }
   }
 
   /**
@@ -197,7 +226,11 @@ class C4DCard extends CTAMixin(StableSelectorMixin(CDSLink)) {
             </c4d-image>
           `;
     return html`
-      <div part="image-wrapper" class="${prefix}--card__image-wrapper">
+      <div
+        part="image-wrapper"
+        class="${prefix}--card__image-wrapper ${!hasImage && !image
+          ? `${prefix}--card__image-wrapper--empty`
+          : ''}">
         <slot name="image" @slotchange="${this._handleSlotChange}">
           ${image}
         </slot>
@@ -249,37 +282,29 @@ class C4DCard extends CTAMixin(StableSelectorMixin(CDSLink)) {
    * @returns The inner content.
    */
   protected _renderInner() {
-    const { _hasPictogram: hasPictogram, _hasCopy: hasCopy } = this;
+    const { _hasPictogram: hasPictogram, _hasFooter: hasFooter } = this;
     return html`
       ${this._renderImage()}
       <div
         class="${prefix}--card__wrapper ${hasPictogram
           ? `${prefix}--card__pictogram`
-          : ''} ${hasPictogram && hasCopy ? `${prefix}--card__motion` : ''}"
+          : ''}"
         part="wrapper">
         <div class="${prefix}--card__content" part="content">
           ${this._renderEyebrowSlot()}
           ${this.pictogramPlacement === PICTOGRAM_PLACEMENT.TOP
             ? this._renderPictogramSlot(PICTOGRAM_PLACEMENT.TOP)
             : ''}
-          ${this.pictogramPlacement !== PICTOGRAM_PLACEMENT.TOP || !hasPictogram
-            ? this._renderHeading()
-            : null}
-          ${this.pictogramPlacement === PICTOGRAM_PLACEMENT.BOTTOM ||
-          !hasPictogram
-            ? this._renderCopy()
-            : ''}
+          ${this._renderHeading()} ${this._renderCopy()}
           ${this.pictogramPlacement === PICTOGRAM_PLACEMENT.BOTTOM
             ? this._renderPictogramSlot(PICTOGRAM_PLACEMENT.BOTTOM)
             : ''}
-          ${hasPictogram && this.pictogramPlacement === PICTOGRAM_PLACEMENT.TOP
-            ? this._renderHeading()
-            : null}
-          ${hasPictogram && this.pictogramPlacement === PICTOGRAM_PLACEMENT.TOP
-            ? this._renderCopy()
-            : ''}
-          <div part="footer-wrapper" class="${prefix}--card__footer-wrapper">
-            <slot name="footer"></slot>
+          <div
+            part="footer-wrapper"
+            class="${prefix}--card__footer-wrapper ${!hasFooter
+              ? `${prefix}--card__footer-wrapper--empty`
+              : ''}">
+            <slot name="footer" @slotchange="${this._handleSlotChange}"></slot>
           </div>
         </div>
       </div>
@@ -405,16 +430,21 @@ class C4DCard extends CTAMixin(StableSelectorMixin(CDSLink)) {
       if (footer && href) {
         (footer as C4DCardFooter).colorScheme = colorScheme;
         (footer as C4DCardFooter).parentHref = href;
-        (footer as C4DCardFooter).ctaType = ctaType;
+        (footer as C4DCardFooter).ctaType = ctaType || CTA_TYPE.LOCAL;
         (footer as C4DCardFooter).href = href;
         (footer as C4DCardFooter).altAriaLabel = headingText || copyText;
       }
     }
+
     if (linkNode) {
-      linkNode.classList.add(`${prefix}--tile`);
       linkNode.classList.add(`${prefix}--card`);
-      linkNode.classList.toggle(`${prefix}--tile--clickable`, Boolean(href));
       linkNode.classList.toggle(`${prefix}--card--link`, Boolean(href));
+      // Contact and chat cards have no `href`, but the whole card still acts
+      // as the action, so the card shows the focus outline.
+      linkNode.classList.toggle(
+        `${prefix}--card--cta-action`,
+        ctaType === CTA_TYPE.CHAT || ctaType === CTA_TYPE.CONTACT
+      );
       linkNode.classList.toggle(
         `${prefix}--card--inverse`,
         colorScheme === BASIC_COLOR_SCHEME.INVERSE
@@ -513,19 +543,12 @@ class C4DCard extends CTAMixin(StableSelectorMixin(CDSLink)) {
   }
 
   render() {
-    return this._hasPictogram
-      ? html`
-          <div part="container">
-            ${this._renderInner()} ${this._renderArrow()}
-            <div part="after"></div>
-          </div>
-        `
-      : html`
-          <div part="container">
-            ${this._renderInner()}
-            <div part="after"></div>
-          </div>
-        `;
+    return html`
+      <div part="container">
+        ${this._renderInner()}
+        <div part="after"></div>
+      </div>
+    `;
   }
 
   static get stableSelector() {

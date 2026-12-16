@@ -10,6 +10,7 @@
 import '../../image/image';
 import '@carbon/web-components/es/components/tag/index.js';
 import '../index';
+import '../../cta/text-cta';
 import { boolean, select } from '@storybook/addon-knobs';
 import ArrowRight20 from '@carbon/icons/es/arrow--right/20.js';
 import iconLoader from '@carbon/web-components/es/globals/internal/icon-loader.js';
@@ -33,9 +34,8 @@ import { unsafeHTML } from 'lit/directives/unsafe-html.js';
 
 const tagGroupContent = html`
   <div>
-    <cds-tag type="green"> Most popular </cds-tag
-    ><cds-tag type="purple"> Enterprise </cds-tag>
-    <div></div>
+    <cds-tag type="green">Most popular</cds-tag>
+    <cds-tag type="purple">Enterprise</cds-tag>
   </div>
 `;
 
@@ -222,6 +222,7 @@ export const Pictogram = (args) => {
           0.904,0.736,1.64,1.64,1.64h26c0.904,0,1.64-0.735,1.64-1.64v-2.64H1.36z M1.36,
           18.64h29.28V5c0-0.904-0.735-1.64-1.64-1.64H3C2.096,3.36,1.36,4.096,1.36,5V18.64z" />
       </svg>
+      <c4d-card-footer></c4d-card-footer>
     </c4d-card>
   `;
 };
@@ -281,6 +282,7 @@ export const Static = (args) => {
     tagGroup,
     cta,
     ctaCopy,
+    twoLinks,
   } = args?.Card ?? {};
 
   return html`
@@ -302,6 +304,25 @@ export const Static = (args) => {
             <c4d-card-footer href="https://www.example.com">
               ${ctaCopy}${iconLoader(ArrowRight20, { slot: 'icon' })}
             </c4d-card-footer>
+          `
+        : ``}
+      ${twoLinks
+        ? html`
+            <div
+              slot="footer"
+              style="display: flex; flex-direction: column; gap: 0.5rem;">
+              <c4d-text-cta cta-type="local" href="https://example.com">
+                Sign up for the trial
+              </c4d-text-cta>
+              <!-- Links after the first get an inline start margin, which is
+                   not wanted when they are stacked -->
+              <c4d-text-cta
+                cta-type="local"
+                href="https://example.com"
+                style="margin-inline-start: 0;">
+                Contact sales
+              </c4d-text-cta>
+            </div>
           `
         : ``}
     </c4d-card>
@@ -326,6 +347,7 @@ Static.parameters = {
       const ctaCopy = cta
         ? textNullable('CTA copy:', 'Sign up for the trial', 'static')
         : '';
+      const twoLinks = boolean('Add two CTA links:', false, 'static');
       return {
         alt: 'Image alt text',
         defaultSrc: imgXlg4x3,
@@ -336,6 +358,7 @@ Static.parameters = {
         tagGroup,
         cta,
         ctaCopy,
+        twoLinks,
       };
     },
   },
@@ -351,6 +374,7 @@ Static.parameters = {
         tagGroup: false,
         cta: false,
         ctaCopy: 'Sign up for the trial',
+        twoLinks: false,
       },
     },
   },

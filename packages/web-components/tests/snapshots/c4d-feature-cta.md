@@ -54,7 +54,7 @@
         </slot>
       </div>
       <div
-        class="cds--card__footer-wrapper"
+        class="cds--card__footer-wrapper cds--card__footer-wrapper--empty"
         part="footer-wrapper"
       >
         <slot name="footer">
@@ -134,7 +134,7 @@
         </slot>
       </div>
       <div
-        class="cds--card__footer-wrapper"
+        class="cds--card__footer-wrapper cds--card__footer-wrapper--empty"
         part="footer-wrapper"
       >
         <slot name="footer">

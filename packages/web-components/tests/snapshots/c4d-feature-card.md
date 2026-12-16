@@ -10,7 +10,7 @@
   part="container"
 >
   <div
-    class="cds--card__image-wrapper"
+    class="cds--card__image-wrapper cds--card__image-wrapper--empty"
     part="image-wrapper"
   >
     <slot name="image">
@@ -54,7 +54,7 @@
         </slot>
       </div>
       <div
-        class="cds--card__footer-wrapper"
+        class="cds--card__footer-wrapper cds--card__footer-wrapper--empty"
         part="footer-wrapper"
       >
         <slot name="footer">
@@ -76,7 +76,7 @@
   part="container"
 >
   <div
-    class="cds--card__image-wrapper"
+    class="cds--card__image-wrapper cds--card__image-wrapper--empty"
     part="image-wrapper"
   >
     <slot name="image">
@@ -120,7 +120,7 @@
         </slot>
       </div>
       <div
-        class="cds--card__footer-wrapper"
+        class="cds--card__footer-wrapper cds--card__footer-wrapper--empty"
         part="footer-wrapper"
       >
         <slot name="footer">
