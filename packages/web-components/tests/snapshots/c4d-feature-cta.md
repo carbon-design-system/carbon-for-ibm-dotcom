@@ -6,7 +6,7 @@
 
 ```
 <div
-  class="cds--card cds--feature-card__card cds--tile"
+  class="cds--card cds--feature-card__card"
   part="container"
 >
   <div
@@ -72,7 +72,7 @@
 
 ```
 <div
-  class="cds--card cds--feature-card__card cds--tile"
+  class="cds--card cds--feature-card__card"
   part="container"
 >
   <div

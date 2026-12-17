@@ -114,7 +114,7 @@
       </p>
       <c4d-card-footer
         color-scheme=""
-        cta-type=""
+        cta-type="local"
         data-autoid="c4d--card-footer"
         icon-placement="right"
         parent-href="https://example.com"

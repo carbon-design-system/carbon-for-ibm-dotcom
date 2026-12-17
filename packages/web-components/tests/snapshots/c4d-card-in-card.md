@@ -6,7 +6,7 @@
 
 ```
 <div
-  class="cds--card cds--card-in-card cds--tile"
+  class="cds--card cds--card-in-card"
   part="container"
 >
   <slot name="image">
@@ -67,7 +67,7 @@
 
 ```
 <div
-  class="cds--card cds--card--link cds--card-in-card cds--tile cds--tile--clickable"
+  class="cds--card cds--card--link cds--card-in-card"
   part="container"
 >
   <slot name="image">
