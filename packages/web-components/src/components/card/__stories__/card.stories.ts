@@ -18,7 +18,6 @@ import { html } from 'lit';
 import { ifDefined } from 'lit/directives/if-defined.js';
 import imgXlg4x3 from '../../../../.storybook/storybook-images/assets/1312/fpo--4x3--1312x984--003.jpg';
 import logoMicrosoft2x1 from '../../../../.storybook/storybook-images/assets/logos/logo-microsoft--2x1.png';
-import { PICTOGRAM_PLACEMENT } from '../defs';
 import readme from './README.stories.mdx';
 import textNullable from '../../../../.storybook/knob-text-nullable';
 
@@ -116,11 +115,6 @@ export const Default = (args) => {
   `;
 };
 
-const pictogramPlacements = {
-  [PICTOGRAM_PLACEMENT.TOP]: PICTOGRAM_PLACEMENT.TOP,
-  [PICTOGRAM_PLACEMENT.BOTTOM]: PICTOGRAM_PLACEMENT.BOTTOM,
-};
-
 Default.parameters = {
   ...readme.parameters,
   knobs: {
@@ -192,12 +186,11 @@ Default.parameters = {
 };
 
 export const Pictogram = (args) => {
-  const { href, heading, copy, tagGroup, pictogramPlacement, cardStyles } =
+  const { href, heading, copy, tagGroup, cardStyles } =
     args?.PictogramCard ?? {};
 
   return html`
     <c4d-card
-      pictogram-placement="${pictogramPlacement}"
       href=${ifDefined(href || undefined)}
       color-scheme=${cardStyles === 'Inverse card' ? 'inverse' : ''}>
       <c4d-card-heading>${heading}</c4d-card-heading>
@@ -231,12 +224,6 @@ Pictogram.parameters = {
   ...readme.parameters,
   knobs: {
     PictogramCard: () => {
-      const pictogramPlacement = select(
-        'Pictogram position:',
-        pictogramPlacements,
-        pictogramPlacements.bottom,
-        'pictogram'
-      );
       const copy = textNullable(
         'Body copy:',
         `Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
@@ -244,7 +231,6 @@ Pictogram.parameters = {
         'pictogram'
       );
       return {
-        pictogramPlacement,
         heading: textNullable('Heading:', 'Aerospace and defence', 'pictogram'),
         copy,
         href: 'https://example.com',
@@ -260,7 +246,6 @@ Pictogram.parameters = {
   propsSet: {
     default: {
       PictogramCard: {
-        pictogramPlacement: 'top',
         heading: 'Aerospace and defence',
         copy: `Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
            Ut enim ad minim veniam, quis nostrud exercitation.`,

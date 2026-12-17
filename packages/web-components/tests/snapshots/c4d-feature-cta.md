@@ -31,6 +31,13 @@
         <slot name="eyebrow">
         </slot>
       </div>
+      <div
+        class="cds--card__pictogram-wrapper cds--card__pictogram-wrapper--empty"
+        part="pictogram-wrapper"
+      >
+        <slot name="pictogram">
+        </slot>
+      </div>
       <div part="heading-wrapper">
         <slot name="heading">
         </slot>
@@ -41,16 +48,6 @@
         part="copy"
       >
         <slot>
-        </slot>
-      </div>
-      <div
-        class="cds--card__pictogram-wrapper cds--card__pictogram-wrapper--empty"
-        part="pictogram-wrapper"
-      >
-        <slot
-          data-pictogram-placement="bottom"
-          name="pictogram"
-        >
         </slot>
       </div>
       <div
@@ -103,6 +100,13 @@
         <slot name="eyebrow">
         </slot>
       </div>
+      <div
+        class="cds--card__pictogram-wrapper cds--card__pictogram-wrapper--empty"
+        part="pictogram-wrapper"
+      >
+        <slot name="pictogram">
+        </slot>
+      </div>
       <div part="heading-wrapper">
         <slot name="heading">
           <c4d-card-heading
@@ -121,16 +125,6 @@
         part="copy"
       >
         <slot>
-        </slot>
-      </div>
-      <div
-        class="cds--card__pictogram-wrapper cds--card__pictogram-wrapper--empty"
-        part="pictogram-wrapper"
-      >
-        <slot
-          data-pictogram-placement="bottom"
-          name="pictogram"
-        >
         </slot>
       </div>
       <div

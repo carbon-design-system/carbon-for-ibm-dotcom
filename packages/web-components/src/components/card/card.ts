@@ -26,7 +26,6 @@ import C4DCardFooter from './card-footer';
 import './card-heading';
 import '../image/image';
 import styles from './card.scss';
-import { PICTOGRAM_PLACEMENT } from './defs';
 
 import { CTA_TYPE } from '../cta/defs';
 
@@ -114,6 +113,9 @@ class C4DCard extends CTAMixin(StableSelectorMixin(CDSLink)) {
    * Handles `slotchange` event for slots other than the copy slot.
    */
   protected _handleSlotChange({ target }: Event) {
+    if (!target || !(target as HTMLElement).isConnected) {
+      return;
+    }
     const { name } = target as HTMLSlotElement;
     this[slotExistencePropertyNames[name]] = (target as HTMLSlotElement)
       .assignedNodes()
@@ -250,7 +252,7 @@ class C4DCard extends CTAMixin(StableSelectorMixin(CDSLink)) {
     `;
   }
 
-  protected _renderPictogramSlot(placement: PICTOGRAM_PLACEMENT) {
+  protected _renderPictogramSlot() {
     const { _handleSlotChange: handleSlotChange, _hasPictogram: hasPictogram } =
       this;
     return html`
@@ -259,10 +261,7 @@ class C4DCard extends CTAMixin(StableSelectorMixin(CDSLink)) {
         class="${prefix}--card__pictogram-wrapper ${!hasPictogram
           ? `${prefix}--card__pictogram-wrapper--empty`
           : ''}">
-        <slot
-          name="pictogram"
-          data-pictogram-placement="${placement}"
-          @slotchange="${handleSlotChange}"></slot>
+        <slot name="pictogram" @slotchange="${handleSlotChange}"></slot>
       </div>
     `;
   }
@@ -291,14 +290,8 @@ class C4DCard extends CTAMixin(StableSelectorMixin(CDSLink)) {
           : ''}"
         part="wrapper">
         <div class="${prefix}--card__content" part="content">
-          ${this._renderEyebrowSlot()}
-          ${this.pictogramPlacement === PICTOGRAM_PLACEMENT.TOP
-            ? this._renderPictogramSlot(PICTOGRAM_PLACEMENT.TOP)
-            : ''}
+          ${this._renderEyebrowSlot()} ${this._renderPictogramSlot()}
           ${this._renderHeading()} ${this._renderCopy()}
-          ${this.pictogramPlacement === PICTOGRAM_PLACEMENT.BOTTOM
-            ? this._renderPictogramSlot(PICTOGRAM_PLACEMENT.BOTTOM)
-            : ''}
           <div
             part="footer-wrapper"
             class="${prefix}--card__footer-wrapper ${!hasFooter
@@ -343,12 +336,6 @@ class C4DCard extends CTAMixin(StableSelectorMixin(CDSLink)) {
    */
   @property()
   href = '';
-
-  /**
-   * Pictogram placement
-   */
-  @property({ attribute: 'pictogram-placement', reflect: true })
-  pictogramPlacement = PICTOGRAM_PLACEMENT.BOTTOM;
 
   /**
    * Whether or not to apply the link style.

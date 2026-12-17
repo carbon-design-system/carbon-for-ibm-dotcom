@@ -156,7 +156,7 @@ const longHeadingCardGroupItem = (tagGroup, media, cardType, addCta) => {
 };
 
 const pictogramCard = () => (
-  <C4DCardGroupItem href="https://example.com" pictogramPlacement="bottom">
+  <C4DCardGroupItem href="https://example.com">
     <C4DCardHeading>Aerospace and defence</C4DCardHeading>
     <p>
       Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut

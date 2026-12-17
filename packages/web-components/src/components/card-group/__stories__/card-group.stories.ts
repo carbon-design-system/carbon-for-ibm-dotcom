@@ -166,7 +166,6 @@ const pictogramCard = (colorScheme) => {
   return html`
     <c4d-card-group-item
       href="https://example.com"
-      pictogram-placement="bottom"
       color-scheme=${colorSchemeMap[colorScheme]}>
       <c4d-card-heading>Aerospace and defence</c4d-card-heading>
       <p>

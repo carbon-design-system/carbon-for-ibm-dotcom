@@ -126,7 +126,6 @@ collect:
         - open-locale-modal
         - open-search-dropdown
         - parent-href
-        - pictogram-placement
         - ping
         - placeholder
         - platform
@@ -430,9 +429,6 @@ collect:
         # General - mode
         - ""
         - lightbox
-        # General - pictogram-placement
-        - bottom
-        - top
         # General - playing-mode
         - inline
         - lightbox

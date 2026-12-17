@@ -33,7 +33,7 @@
 }
 
 @mixin card-surface {
-  // Only a card that is entirely clickable shows the card outline. Static
+  // Only a card that is entirely clickable shows the focus outline. Static
   // cards leave focus to their own links. `:where()` keeps the specificity the
   // same as a plain `:focus-within`, so component overrides still win.
   &:where(.#{$prefix}--card--link, .#{$prefix}--card--cta-action):where(
