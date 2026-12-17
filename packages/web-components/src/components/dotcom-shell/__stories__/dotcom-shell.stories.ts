@@ -1,7 +1,7 @@
 /**
  * @license
  *
- * Copyright IBM Corp. 2020, 2024
+ * Copyright IBM Corp. 2020, 2026
  *
  * This source code is licensed under the Apache-2.0 license found in the
  * LICENSE file in the root directory of this source tree.
@@ -95,6 +95,7 @@ export const Default = (args, story) => {
     language,
     footerSize,
     disableLocaleButton,
+    disablePlexFonts,
   } = args?.DotcomShell ?? {};
 
   const {
@@ -126,7 +127,8 @@ export const Default = (args, story) => {
       ?has-profile="${hasProfile}"
       ?has-search="${hasSearch}"
       .unauthenticatedProfileItems="${ifDefined(unauthenticatedProfileItems)}"
-      ?disable-locale-button="${disableLocaleButton}">
+      ?disable-locale-button="${disableLocaleButton}"
+      ?disable-plex-fonts="${disablePlexFonts}">
       ${StoryContent()}
     </c4d-dotcom-shell-composite>
   `;
@@ -141,6 +143,7 @@ export const DefaultFooterLanguageOnly = (args, story) => {
     searchPlaceholder,
     selectedMenuItem,
     language,
+    disablePlexFonts,
   } = args?.DotcomShell ?? {};
 
   const { langList, disableLocaleButton } = args?.FooterComposite ?? {};
@@ -177,7 +180,8 @@ export const DefaultFooterLanguageOnly = (args, story) => {
       ?has-profile="${hasProfile}"
       ?has-search="${hasSearch}"
       .unauthenticatedProfileItems="${ifDefined(unauthenticatedProfileItems)}"
-      ?disable-locale-button="${disableLocaleButton}">
+      ?disable-locale-button="${disableLocaleButton}"
+      ?disable-plex-fonts="${disablePlexFonts}">
       ${StoryContent()}
     </c4d-dotcom-shell-composite>
   `;
@@ -218,6 +222,7 @@ export const searchOpenOnload = (args, story) => {
     selectedMenuItem,
     language,
     disableLocaleButton,
+    disablePlexFonts,
   } = args?.DotcomShell ?? {};
 
   const {
@@ -249,7 +254,8 @@ export const searchOpenOnload = (args, story) => {
       ?has-profile="${hasProfile}"
       ?has-search="${hasSearch}"
       .unauthenticatedProfileItems="${ifDefined(unauthenticatedProfileItems)}"
-      ?disable-locale-button="${disableLocaleButton}">
+      ?disable-locale-button="${disableLocaleButton}"
+      ?disable-plex-fonts="${disablePlexFonts}">
       ${StoryContent()}
     </c4d-dotcom-shell-composite>
   `;
@@ -273,6 +279,7 @@ export const withPlatform = (args, story) => {
     selectedMenuItem,
     language,
     disableLocaleButton,
+    disablePlexFonts,
   } = args?.DotcomShell ?? {};
 
   const {
@@ -303,7 +310,8 @@ export const withPlatform = (args, story) => {
       ?has-profile="${hasProfile}"
       ?has-search="${hasSearch}"
       .unauthenticatedProfileItems="${ifDefined(unauthenticatedProfileItems)}"
-      ?disable-locale-button="${disableLocaleButton}">
+      ?disable-locale-button="${disableLocaleButton}"
+      ?disable-plex-fonts="${disablePlexFonts}">
       ${StoryContent()}
     </c4d-dotcom-shell-composite>
   `;
@@ -358,6 +366,7 @@ export const withShortFooter = (args, story) => {
     selectedMenuItem,
     language,
     disableLocaleButton,
+    disablePlexFonts,
   } = args?.DotcomShell ?? {};
 
   const {
@@ -389,7 +398,8 @@ export const withShortFooter = (args, story) => {
       ?has-profile="${hasProfile}"
       ?has-search="${hasSearch}"
       .unauthenticatedProfileItems="${ifDefined(unauthenticatedProfileItems)}"
-      ?disable-locale-button="${disableLocaleButton}">
+      ?disable-locale-button="${disableLocaleButton}"
+      ?disable-plex-fonts="${disablePlexFonts}">
       ${StoryContent()}
     </c4d-dotcom-shell-composite>
   `;
@@ -413,6 +423,7 @@ export const withShortFooterLanguageOnly = (args, story) => {
     searchPlaceholder,
     selectedMenuItem,
     language,
+    disablePlexFonts,
   } = args?.DotcomShell ?? {};
 
   const { langList, disableLocaleButton } = args?.FooterComposite ?? {};
@@ -450,7 +461,8 @@ export const withShortFooterLanguageOnly = (args, story) => {
       ?has-profile="${hasProfile}"
       ?has-search="${hasSearch}"
       .unauthenticatedProfileItems="${ifDefined(unauthenticatedProfileItems)}"
-      ?disable-locale-button="${disableLocaleButton}">
+      ?disable-locale-button="${disableLocaleButton}"
+      ?disable-plex-fonts="${disablePlexFonts}">
       ${StoryContent()}
     </c4d-dotcom-shell-composite>
   `;
@@ -491,6 +503,7 @@ export const withMicroFooter = (args, story) => {
     selectedMenuItem,
     language,
     disableLocaleButton,
+    disablePlexFonts,
   } = args?.DotcomShell ?? {};
 
   const {
@@ -522,7 +535,8 @@ export const withMicroFooter = (args, story) => {
       ?has-profile="${hasProfile}"
       ?has-search="${hasSearch}"
       .unauthenticatedProfileItems="${ifDefined(unauthenticatedProfileItems)}"
-      ?disable-locale-button="${disableLocaleButton}">
+      ?disable-locale-button="${disableLocaleButton}"
+      ?disable-plex-fonts="${disablePlexFonts}">
       ${StoryContent()}
     </c4d-dotcom-shell-composite>
   `;
@@ -539,6 +553,7 @@ export const withMicroFooterLanguageOnly = (args, story) => {
     searchPlaceholder,
     selectedMenuItem,
     language,
+    disablePlexFonts,
   } = args?.DotcomShell ?? {};
 
   const { langList, disableLocaleButton } = args?.FooterComposite ?? {};
@@ -576,7 +591,8 @@ export const withMicroFooterLanguageOnly = (args, story) => {
       ?has-profile="${hasProfile}"
       ?has-search="${hasSearch}"
       .unauthenticatedProfileItems="${ifDefined(unauthenticatedProfileItems)}"
-      ?disable-locale-button="${disableLocaleButton}">
+      ?disable-locale-button="${disableLocaleButton}"
+      ?disable-plex-fonts="${disablePlexFonts}">
       ${StoryContent()}
     </c4d-dotcom-shell-composite>
   `;
@@ -617,6 +633,7 @@ export const withL1 = (args, story) => {
     selectedMenuItem,
     language,
     disableLocaleButton,
+    disablePlexFonts,
   } = args?.DotcomShell ?? {};
 
   const {
@@ -653,7 +670,8 @@ export const withL1 = (args, story) => {
       ?has-profile="${hasProfile}"
       ?has-search="${hasSearch}"
       .unauthenticatedProfileItems="${ifDefined(unauthenticatedProfileItems)}"
-      ?disable-locale-button="${disableLocaleButton}">
+      ?disable-locale-button="${disableLocaleButton}"
+      ?disable-plex-fonts="${disablePlexFonts}">
       ${StoryContent(contentConfig)}
     </c4d-dotcom-shell-composite>
   `;
@@ -712,6 +730,7 @@ export const WithHorizontalTOC = (args, story) => {
     language,
     footerSize,
     disableLocaleButton,
+    disablePlexFonts,
   } = args?.DotcomShell ?? {};
 
   const {
@@ -750,7 +769,8 @@ export const WithHorizontalTOC = (args, story) => {
       ?has-profile="${hasProfile}"
       ?has-search="${hasSearch}"
       .unauthenticatedProfileItems="${ifDefined(unauthenticatedProfileItems)}"
-      ?disable-locale-button="${disableLocaleButton}">
+      ?disable-locale-button="${disableLocaleButton}"
+      ?disable-plex-fonts="${disablePlexFonts}">
       ${StoryContent(contentConfig)}
     </c4d-dotcom-shell-composite>
   `;
@@ -777,6 +797,7 @@ export const WithLeadspaceSearch = (args, story) => {
     language,
     footerSize,
     disableLocaleButton,
+    disablePlexFonts,
   } = args?.DotcomShell ?? {};
 
   const {
@@ -805,7 +826,8 @@ export const WithLeadspaceSearch = (args, story) => {
       ?has-profile="${hasProfile}"
       ?has-search="${hasSearch}"
       .unauthenticatedProfileItems="${ifDefined(unauthenticatedProfileItems)}"
-      ?disable-locale-button="${disableLocaleButton}">
+      ?disable-locale-button="${disableLocaleButton}"
+      ?disable-plex-fonts="${disablePlexFonts}">
       ${StoryContentNoToC()}
     </c4d-dotcom-shell-composite>
   `;
@@ -833,6 +855,7 @@ export const WithGlobalBanner = (args, story) => {
     language,
     footerSize,
     disableLocaleButton,
+    disablePlexFonts,
     imageWidth,
     heading,
     copy,
@@ -895,7 +918,8 @@ export const WithGlobalBanner = (args, story) => {
       ?has-profile="${hasProfile}"
       ?has-search="${hasSearch}"
       .unauthenticatedProfileItems="${ifDefined(unauthenticatedProfileItems)}"
-      ?disable-locale-button="${disableLocaleButton}">
+      ?disable-locale-button="${disableLocaleButton}"
+      ?disable-plex-fonts="${disablePlexFonts}">
       ${StoryContent()}
     </c4d-dotcom-shell-composite>
   `;
@@ -1037,6 +1061,86 @@ WithoutShell.story = {
   },
 };
 
+export const WithDisabledPlexFonts = (args, story) => {
+  const {
+    platform,
+    hasProfile,
+    userStatus,
+    hasSearch,
+    searchPlaceholder,
+    selectedMenuItem,
+    language,
+    footerSize,
+    disableLocaleButton,
+  } = args?.DotcomShell ?? {};
+
+  const {
+    navLinks,
+    langDisplay,
+    legalLinks,
+    links: footerLinks,
+    localeList,
+  } = story.parameters.props.DotcomShell;
+
+  return html`
+    <style>
+      ${mastheadStyles}
+    </style>
+    <c4d-dotcom-shell-composite
+      platform="${ifDefined(platform)}"
+      platform-url="${ifDefined(platformData.url)}"
+      language="${ifDefined(language)}"
+      lang-display="${ifDefined(langDisplay)}"
+      footer-size="${ifDefined(footerSize)}"
+      user-status="${ifDefined(userStatus)}"
+      searchPlaceholder="${ifDefined(searchPlaceholder)}"
+      selected-menu-item="${ifDefined(selectedMenuItem)}"
+      .authenticatedProfileItems="${ifDefined(authenticatedProfileItems)}"
+      .legalLinks="${ifDefined(legalLinks)}"
+      .localeList="${ifDefined(localeList)}"
+      .footerLinks="${ifDefined(footerLinks)}"
+      .l0Data="${ifDefined(navLinks)}"
+      ?has-profile="${hasProfile}"
+      ?has-search="${hasSearch}"
+      .unauthenticatedProfileItems="${ifDefined(unauthenticatedProfileItems)}"
+      ?disable-locale-button="${disableLocaleButton}"
+      disable-plex-fonts>
+      ${StoryContent()}
+    </c4d-dotcom-shell-composite>
+  `;
+};
+
+WithDisabledPlexFonts.story = {
+  name: 'With disabled Plex fonts',
+  parameters: {
+    percy: {
+      skip: true,
+    },
+    docs: {
+      description: {
+        story: `
+This story demonstrates the \`disable-plex-fonts\` property which prevents automatic loading of IBM Plex fonts from the CDN.
+
+**Use cases:**
+- When you want to manage font loading yourself
+- When using a custom font loading strategy
+- When fonts are already loaded by your application
+- For performance optimization in specific scenarios
+
+**Usage:**
+\`\`\`html
+<c4d-dotcom-shell-composite disable-plex-fonts>
+  <!-- Your content -->
+</c4d-dotcom-shell-composite>
+\`\`\`
+
+**Note:** When this flag is enabled, you are responsible for loading the IBM Plex fonts. The component will not inject the font stylesheet automatically.
+        `,
+      },
+    },
+  },
+};
+
 export const StickyElementSandbox = (args, story) => {
   const {
     platform,
@@ -1048,6 +1152,7 @@ export const StickyElementSandbox = (args, story) => {
     language,
     footerSize,
     disableLocaleButton,
+    disablePlexFonts,
   } = args?.DotcomShell ?? {};
 
   const {
@@ -1088,7 +1193,8 @@ export const StickyElementSandbox = (args, story) => {
       .l1Data="${ifDefined(l1 ? l1Data : null)}"
       ?has-profile="${hasProfile}"
       ?has-search="${hasSearch}"
-      ?disable-locale-button="${disableLocaleButton}">
+      ?disable-locale-button="${disableLocaleButton}"
+      ?disable-plex-fonts="${disablePlexFonts}">
       ${globalBanner
         ? html`
             <c4d-global-banner image-width="4-col">
@@ -1210,6 +1316,10 @@ export default {
           'Locale button (disable-locale-button)',
           false
         ),
+        disablePlexFonts: boolean(
+          'Disable Plex fonts (disable-plex-fonts)',
+          false
+        ),
         footerSize: select(
           'Footer size (footer-size)',
           footerSizes,
@@ -1241,6 +1351,7 @@ export default {
           selectedMenuItem: menuItems[1],
           userStatus: userStatuses.unauthenticated,
           disableLocaleButton: false,
+          disablePlexFonts: false,
           footerSize: 'regular',
         },
       },

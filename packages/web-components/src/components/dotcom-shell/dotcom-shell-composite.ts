@@ -1,7 +1,7 @@
 /**
  * @license
  *
- * Copyright IBM Corp. 2020, 2024
+ * Copyright IBM Corp. 2020, 2026
  *
  * This source code is licensed under the Apache-2.0 license found in the
  * LICENSE file in the root directory of this source tree.
@@ -12,6 +12,7 @@ import { LitElement, html } from 'lit';
 import { property } from 'lit/decorators.js';
 import settings from '@carbon/ibmdotcom-utilities/es/utilities/settings/settings.js';
 import { globalInit } from '@carbon/ibmdotcom-services/es/services/global/global.js';
+import { loadPlexFonts } from '../../globals/internal/font-loader';
 import { LocaleList } from '../../internal/vendor/@carbon/ibmdotcom-services-store/types/localeAPI';
 import {
   BasicLink,
@@ -127,6 +128,13 @@ class C4DDotcomShellComposite extends LitElement {
    */
   @property({ type: Boolean, attribute: 'has-banner' })
   hasBanner = false;
+
+  /**
+   * `true` to disable automatic IBM Plex font loading.
+   * When enabled, the application is responsible for loading fonts.
+   */
+  @property({ type: Boolean, attribute: 'disable-plex-fonts' })
+  disablePlexFonts = false;
 
   /**
    * `true` to activate the search box. This goes to masthead.
@@ -357,6 +365,11 @@ class C4DDotcomShellComposite extends LitElement {
   // eslint-disable-next-line class-methods-use-this
   firstUpdated() {
     globalInit();
+
+    // Handle Plex font loading
+    if (!this.disablePlexFonts) {
+      loadPlexFonts();
+    }
   }
 
   update(changedProperties) {
