@@ -50,7 +50,7 @@ const _selectors = {
   heading: `${_selectorBase} [data-autoid="c4d--card-heading"]`,
   footer: `${_selectorBase} [data-autoid="c4d--card-footer"]`,
   image: `${_selectorBase} [data-autoid="c4d--image"]`,
-  tagGroup: `${_selectorBase} div`,
+  tagGroup: `${_selectorBase} cds-tag`,
   copy: `${_selectorBase} p`,
 };
 
@@ -107,7 +107,7 @@ const _tests = {
       });
     }
   },
-  checkClickableCard: (pictogram) => {
+  checkClickableCard: (pictogram = false, isStatic = false) => {
     if (pictogram) {
       it('should check for link', () => {
         cy.get('c4d-card').should('have.attr', 'href');
@@ -123,22 +123,24 @@ const _tests = {
           });
       });
 
-      it("should check that the footer's pseudo class takes up entire card to be clickable", () => {
-        cy.get('c4d-card > c4d-card-footer')
-          .shadow()
-          .find('a')
-          .then(($els) => {
-            const win = $els[0].ownerDocument.defaultView;
-            const after = win.getComputedStyle($els[0], ':after');
-            const positionValue = after.getPropertyValue('position');
-            const insetValue = after.getPropertyValue('inset');
+      if (!isStatic) {
+        it("should check that the footer's pseudo class takes up entire card to be clickable", () => {
+          cy.get('c4d-card > c4d-card-footer')
+            .shadow()
+            .find('a')
+            .then(($els) => {
+              const win = $els[0].ownerDocument.defaultView;
+              const after = win.getComputedStyle($els[0], ':after');
+              const positionValue = after.getPropertyValue('position');
+              const insetValue = after.getPropertyValue('inset');
 
-            expect(positionValue).to.eq('absolute');
-            if (Cypress.browser.name !== 'firefox') {
-              expect(insetValue).to.eq('0px');
-            }
-          });
-      });
+              expect(positionValue).to.eq('absolute');
+              if (Cypress.browser.name !== 'firefox') {
+                expect(insetValue).to.eq('0px');
+              }
+            });
+        });
+      }
     }
   },
   checkTabbableCard: () => {
@@ -184,6 +186,8 @@ const _tests = {
       cy.get(_selectorBase).should('have.attr', 'color-scheme', 'inverse');
       // converted HEX var(--cds-inverse-02, #393939) to RGB
       cy.get(_selectorBase)
+        .shadow()
+        .find('.cds--card')
         .should('have.css', 'background-color')
         .and('equal', 'rgb(57, 57, 57)');
 
@@ -242,7 +246,7 @@ describe('c4d-card | static (desktop)', () => {
   });
 
   _tests.checkTextRenders();
-  _tests.checkClickableCard();
+  _tests.checkClickableCard(false, true);
   _tests.checkImageRenders(_pathStatic, groupId);
   _tests.checkTagGroupRenders(_pathStatic, groupId);
   it('should render correctly in all themes', _tests.screenshotThemes);

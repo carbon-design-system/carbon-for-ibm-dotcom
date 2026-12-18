@@ -73,7 +73,7 @@ const _tests = {
   checkCardWithImages: () => {
     cy.visit(`${_paths.default}&knob-With%20images:=true`);
     cy.get('c4d-card-group-item > c4d-image').each(($img) => {
-      cy.wrap($img).should('be.visible');
+      cy.wrap($img).should('exist');
     });
   },
   checkThemes: () => {

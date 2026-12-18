@@ -272,13 +272,16 @@
   // The arrow uses the text color when the entire card is clickable.
   :host(#{$c4d-prefix}-card-footer[parent-href]),
   :host(#{$c4d-prefix}-card-cta-footer[parent-href]),
+  :host(#{$c4d-prefix}-feature-card-footer[parent-href]),
+  :host(#{$c4d-prefix}-feature-cta-footer[parent-href]),
   :host(#{$c4d-prefix}-card-footer[cta-type='contact']),
   :host(#{$c4d-prefix}-card-footer[cta-type='chat']) {
     justify-self: flex-end;
 
     .#{$prefix}--link-with-icon.#{$prefix}--link-with-icon--inline-icon:not(
         .#{$prefix}--link--disabled
-      ) {
+      ),
+    .#{$prefix}--card__footer:not(.#{$prefix}--link--disabled) {
       // The card shows the focus outline instead.
       &:focus {
         outline: none;
@@ -325,10 +328,17 @@
   // The footer arrow of an entirely clickable inverse card uses the inverse
   // text color. This has to follow the `$text-primary` rule in `-card-footer`.
   :host(#{$c4d-prefix}-card-footer[parent-href][color-scheme='inverse']),
-  :host(#{$c4d-prefix}-card-cta-footer[parent-href][color-scheme='inverse']) {
+  :host(#{$c4d-prefix}-card-cta-footer[parent-href][color-scheme='inverse']),
+  :host(
+      #{$c4d-prefix}-feature-card-footer[parent-href][color-scheme='inverse']
+    ),
+  :host(
+      #{$c4d-prefix}-feature-cta-footer[parent-href][color-scheme='inverse']
+    ) {
     .#{$prefix}--link-with-icon.#{$prefix}--link-with-icon--inline-icon:not(
         .#{$prefix}--link--disabled
-      ) {
+      ),
+    .#{$prefix}--card__footer:not(.#{$prefix}--link--disabled) {
       &,
       &:hover,
       &:active {
