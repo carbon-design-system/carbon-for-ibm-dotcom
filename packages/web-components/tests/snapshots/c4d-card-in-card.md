@@ -6,7 +6,7 @@
 
 ```
 <div
-  class="cds--card cds--card-in-card cds--tile"
+  class="cds--card cds--card-in-card"
   part="container"
 >
   <slot name="image">
@@ -26,6 +26,13 @@
         <slot name="eyebrow">
         </slot>
       </div>
+      <div
+        class="cds--card__pictogram-wrapper cds--card__pictogram-wrapper--empty"
+        part="pictogram-wrapper"
+      >
+        <slot name="pictogram">
+        </slot>
+      </div>
       <div part="heading-wrapper">
         <slot name="heading">
         </slot>
@@ -39,17 +46,7 @@
         </slot>
       </div>
       <div
-        class="cds--card__pictogram-wrapper cds--card__pictogram-wrapper--empty"
-        part="pictogram-wrapper"
-      >
-        <slot
-          data-pictogram-placement="bottom"
-          name="pictogram"
-        >
-        </slot>
-      </div>
-      <div
-        class="cds--card__footer-wrapper"
+        class="cds--card__footer-wrapper cds--card__footer-wrapper--empty"
         part="footer-wrapper"
       >
         <slot name="footer">
@@ -67,7 +64,7 @@
 
 ```
 <div
-  class="cds--card cds--card--link cds--card-in-card cds--tile cds--tile--clickable"
+  class="cds--card cds--card--link cds--card-in-card"
   part="container"
 >
   <slot name="image">
@@ -87,6 +84,13 @@
         <slot name="eyebrow">
         </slot>
       </div>
+      <div
+        class="cds--card__pictogram-wrapper cds--card__pictogram-wrapper--empty"
+        part="pictogram-wrapper"
+      >
+        <slot name="pictogram">
+        </slot>
+      </div>
       <div part="heading-wrapper">
         <slot name="heading">
         </slot>
@@ -100,17 +104,7 @@
         </slot>
       </div>
       <div
-        class="cds--card__pictogram-wrapper cds--card__pictogram-wrapper--empty"
-        part="pictogram-wrapper"
-      >
-        <slot
-          data-pictogram-placement="bottom"
-          name="pictogram"
-        >
-        </slot>
-      </div>
-      <div
-        class="cds--card__footer-wrapper"
+        class="cds--card__footer-wrapper cds--card__footer-wrapper--empty"
         part="footer-wrapper"
       >
         <slot name="footer">

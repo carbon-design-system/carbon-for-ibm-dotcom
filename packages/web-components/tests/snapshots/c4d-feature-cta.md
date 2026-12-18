@@ -6,7 +6,7 @@
 
 ```
 <div
-  class="cds--card cds--feature-card__card cds--tile"
+  class="cds--card cds--feature-card__card"
   part="container"
 >
   <div
@@ -31,6 +31,13 @@
         <slot name="eyebrow">
         </slot>
       </div>
+      <div
+        class="cds--card__pictogram-wrapper cds--card__pictogram-wrapper--empty"
+        part="pictogram-wrapper"
+      >
+        <slot name="pictogram">
+        </slot>
+      </div>
       <div part="heading-wrapper">
         <slot name="heading">
         </slot>
@@ -44,17 +51,7 @@
         </slot>
       </div>
       <div
-        class="cds--card__pictogram-wrapper cds--card__pictogram-wrapper--empty"
-        part="pictogram-wrapper"
-      >
-        <slot
-          data-pictogram-placement="bottom"
-          name="pictogram"
-        >
-        </slot>
-      </div>
-      <div
-        class="cds--card__footer-wrapper"
+        class="cds--card__footer-wrapper cds--card__footer-wrapper--empty"
         part="footer-wrapper"
       >
         <slot name="footer">
@@ -72,7 +69,7 @@
 
 ```
 <div
-  class="cds--card cds--feature-card__card cds--tile"
+  class="cds--card cds--feature-card__card"
   part="container"
 >
   <div
@@ -103,6 +100,13 @@
         <slot name="eyebrow">
         </slot>
       </div>
+      <div
+        class="cds--card__pictogram-wrapper cds--card__pictogram-wrapper--empty"
+        part="pictogram-wrapper"
+      >
+        <slot name="pictogram">
+        </slot>
+      </div>
       <div part="heading-wrapper">
         <slot name="heading">
           <c4d-card-heading
@@ -124,17 +128,7 @@
         </slot>
       </div>
       <div
-        class="cds--card__pictogram-wrapper cds--card__pictogram-wrapper--empty"
-        part="pictogram-wrapper"
-      >
-        <slot
-          data-pictogram-placement="bottom"
-          name="pictogram"
-        >
-        </slot>
-      </div>
-      <div
-        class="cds--card__footer-wrapper"
+        class="cds--card__footer-wrapper cds--card__footer-wrapper--empty"
         part="footer-wrapper"
       >
         <slot name="footer">

@@ -359,7 +359,7 @@ the list of files to generate React wrappers.
 Here are some more types of non-React APIs that an application can use with
 React integration code:
 
-- Constant/enum definitions, e.g. `PICTOGRAM_PLACEMENT` for `<cds-card>`
+- Constant/enum definitions, e.g. `BASIC_COLOR_SCHEME` for `<cds-card>`
 - `mapStateToProps()`/`mapDispatchToProps()` for Redux integration
 
 Because of the non-React nature, this implementation is identical to the

@@ -1,7 +1,7 @@
 /**
  * @license
  *
- * Copyright IBM Corp. 2020, 2023
+ * Copyright IBM Corp. 2020, 2026
  *
  * This source code is licensed under the Apache-2.0 license found in the
  * LICENSE file in the root directory of this source tree.
@@ -156,7 +156,7 @@ const longHeadingCardGroupItem = (tagGroup, media, cardType, addCta) => {
 };
 
 const pictogramCard = () => (
-  <C4DCardGroupItem href="https://example.com" pictogramPlacement="bottom">
+  <C4DCardGroupItem href="https://example.com">
     <C4DCardHeading>Aerospace and defence</C4DCardHeading>
     <p>
       Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut
@@ -288,8 +288,7 @@ export const Default = (args) => {
     <C4DCardGroup
       cardsPerRow={colCount}
       class={cardsPerRow}
-      gridMode={gridMode}
-      pictograms={cardType === 'Card - pictogram'}>
+      gridMode={gridMode}>
       {allCards}
     </C4DCardGroup>
   );

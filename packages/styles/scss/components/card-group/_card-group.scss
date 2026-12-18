@@ -14,12 +14,10 @@
 @use '@carbon/styles/scss/theme' as *;
 @use '@carbon/styles/scss/themes' as *;
 @use '../../globals/type' as *;
-@use '@carbon/styles/scss/utilities/convert' as *;
 @use '@carbon/ibmdotcom-styles/scss/globals/scroll-snap' as *;
 @use '../../globals/utils/flex-grid' as *;
 @use '../../globals/vars' as *;
 @use '../../globals/imports' as *;
-@use '../../globals/utils/ratio-base' as *;
 @use '../../internal/content-section';
 @use '../card';
 @use '../image';
@@ -62,136 +60,23 @@
   }
 
   :host(#{$c4d-prefix}-card-group[with-card-in-card][grid-mode='default']) {
-    padding-block-start: $spacing-07;
+    @include breakpoint(md) {
+      padding-block-start: $spacing-07;
+    }
   }
 
   :host(#{$c4d-prefix}-card-group[with-card-in-card][grid-mode='narrow']) {
     padding-block-start: $spacing-05;
   }
 
-  :host(#{$c4d-prefix}-card-group-item) {
-    display: contents;
-
-    * {
-      row-gap: 0;
-    }
-
-    .#{$prefix}--card {
-      display: grid;
-      border: 0;
-      grid-row: span 10;
-      grid-template-columns: subgrid;
-      grid-template-rows: subgrid;
-      margin-block-end: $spacing-07;
-      outline: 1px solid $border-tile-01;
-      outline-offset: 0;
-
-      @include breakpoint-down('md') {
-        margin-block-end: 0;
-      }
-
-      .#{$prefix}--card__wrapper {
-        display: grid;
-        justify-content: revert;
-        grid-row: span 10;
-        grid-template-columns: subgrid;
-        grid-template-rows: subgrid;
-
-        &::before,
-        &::after {
-          content: revert;
-        }
-
-        &::after {
-          z-index: -1000;
-          display: block;
-          aspect-ratio: 16 / 9;
-          content: '';
-          grid-area: 1 / 1 / -1 / -1;
-        }
-      }
-
-      .#{$prefix}--card__content {
-        display: grid;
-        grid-area: 1 / 1 / -1 / -1;
-        grid-template-columns: subgrid;
-        grid-template-rows: subgrid;
-      }
-
-      .#{$prefix}--card__copy {
-        display: grid;
-        grid-row: span 2;
-        grid-template-columns: subgrid;
-        grid-template-rows: subgrid;
-      }
-    }
-
-    .#{$prefix}--image {
-      &__img {
-        block-size: to-rem(240px);
-      }
-
-      @include breakpoint(lg) {
-        @include ratio-base(4, 3, true);
-
-        &__img {
-          position: absolute;
-          block-size: 100%;
-          inset-block-start: 0;
-        }
-      }
-    }
-
-    &:focus,
-    &:focus-within {
-      .#{$prefix}--card {
-        outline-offset: -1px;
-      }
-    }
-
-    &[grid-mode='narrow'] {
-      .#{$prefix}--card {
-        margin-block-end: $spacing-05;
-        @container content-block-cards style(--media-type--logo: false) {
-          @include breakpoint-down('md') {
-            margin-block-end: 0;
-          }
-        }
-      }
-    }
-
-    &[grid-mode='condensed'] {
-      .#{$prefix}--card {
-        margin-block-end: $spacing-05;
-        @container content-block-cards style(--media-type--logo: false) {
-          @include breakpoint-down('md') {
-            margin-block-end: 0;
-          }
-        }
-      }
-    }
-
-    ::slotted(#{$c4d-prefix}-card-footer) {
-      display: revert;
-      margin-block-start: revert;
-    }
-
-    // Selects elements that contain tags which are slotted into the default
-    // slot. Note that this does not work in Chrome at time of writing.
-    // @see https://developer.chrome.com/blog/has-m105/#performance_and_limitations
-    ::slotted(:not([slot]):has(#{$prefix}-tag, #{$c4d-prefix}-tag)) {
-      grid-row: -1;
-    }
-  }
-
-  :host(#{$c4d-prefix}-card-group-item[href='']) {
-    .#{$prefix}--card {
-      outline: none;
-    }
-  }
-
   :host(#{$c4d-prefix}-card-group-item[empty]) {
     visibility: hidden;
+
+    // Below md the cards scroll in a single row, so padding cards would only
+    // add blank columns
+    @include breakpoint-down('md') {
+      display: none;
+    }
   }
 
   :host(#{$c4d-prefix}-card-group-item[link]) {
@@ -208,31 +93,30 @@
 
   :host(#{$c4d-prefix}-card-group)[grid-mode='narrow'] {
     @include breakpoint(sm) {
-      gap: 0 $spacing-03;
+      gap: $spacing-05 $spacing-03;
       padding-block-start: $spacing-03;
     }
 
     @include breakpoint(md) {
-      gap: 0 $spacing-05;
+      gap: $spacing-05;
       padding-block-start: $spacing-05;
     }
   }
 
   :host(#{$c4d-prefix}-card-group)[grid-mode='default'] {
     @include breakpoint(sm) {
-      gap: 0 $spacing-07;
+      gap: $spacing-07;
       padding-block-start: $spacing-03;
     }
 
     @include breakpoint(md) {
-      gap: 0 $spacing-07;
       padding-block-start: $spacing-05;
     }
   }
 
   :host(#{$c4d-prefix}-card-group)[grid-mode='condensed'] {
     @include breakpoint(sm) {
-      gap: 1px;
+      gap: calc(#{$spacing-05} + 1px) 1px;
       padding-block-start: $spacing-03;
     }
 
@@ -241,97 +125,52 @@
     }
   }
 
-  :host(#{$c4d-prefix}-card-group-item[href]):not([disable-image-zoom]):not(
-      [logo]
-    )
-    ::slotted(#{$c4d-prefix}-image),
-  :host(#{$c4d-prefix}-card-group-item[href]):not([disable-image-zoom]):not(
-      [logo]
-    )
-    #{$c4d-prefix}-image {
-    --#{$c4d-prefix}--image-zoom--duration: #{$duration-slow-01};
-    --#{$c4d-prefix}--image-zoom--easing: #{motion(standard, expressive)};
-  }
+  // Below md every card type scrolls horizontally, with the next card peeking
+  // in to hint that there is more. The group is a single row grid, one card per
+  // column.
+  //
+  // The card width is a single `clamp()` instead of a media query. Two cards
+  // plus a peek is the smallest the width goes, one card plus a peek is the
+  // largest. The middle value is `$two-up` plus a huge amount that is positive
+  // only while the group is narrower than `$one-up-max-width`, so it pins to
+  // `$one-up` below that width and to `$two-up` above it. The width is that of
+  // the group's content box, not the viewport.
+  :host(#{$c4d-prefix}-card-group),
+  :host(#{$c4d-prefix}-card-group)[grid-mode] {
+    $gap: $spacing-05;
+    // How much of the next card shows
+    $peek: $spacing-07;
+    $one-up-max-width: 28rem;
+    $two-up: calc((100% - #{2 * $gap} - #{$peek}) / 2);
+    $one-up: calc(100% - #{$gap} - #{$peek});
 
-  :host(#{$c4d-prefix}-card-group-item[href]):not([disable-image-zoom]):not(
-      [logo]
-    ):hover
-    ::slotted(#{$c4d-prefix}-image),
-  :host(#{$c4d-prefix}-card-group-item[href]):not([disable-image-zoom]):not(
-      [logo]
-    ):hover
-    #{$c4d-prefix}-image {
-    --#{$c4d-prefix}--image-zoom--scale: 1.05;
-  }
+    @include breakpoint-down('md') {
+      @include scroll-snap-container();
 
-  // card with video focus outline
-  :host(#{$c4d-prefix}-card-group-item)[cta-type='video'] {
-    &:focus-within {
-      .#{$prefix}--tile {
-        position: relative;
-        outline: none;
-
-        &::after {
-          position: absolute;
-          z-index: 2;
-          box-shadow: inset 0 0 0 $spacing-01 $focus;
-          content: '';
-          inset: 0;
-          pointer-events: none;
-        }
-      }
+      gap: 0 $gap;
+      grid-auto-columns: clamp(
+        #{$two-up},
+        calc(#{$two-up} + (#{$one-up-max-width} - 100%) * 1000),
+        #{$one-up}
+      );
+      grid-auto-flow: column;
+      grid-template-columns: none;
+      grid-template-rows: none;
+      padding-block: 0;
     }
   }
 
-  // Mobile horizontal scroll snap behavior
-  @container content-block-cards style(--media-type--logo: false) {
-    :host(#{$c4d-prefix}-card-group).inside-block-cards {
-      $gutter: 1rem;
-      $gap: 1rem;
+  // stylelint-disable-next-line no-duplicate-selectors
+  :host(#{$c4d-prefix}-card-group):not(.is-full-width-template) {
+    @include breakpoint-down('md') {
+      scroll-padding-inline: $spacing-05;
+    }
+  }
 
-      @include breakpoint-down('md') {
-        @include scroll-snap-container();
-
-        display: flex;
-        gap: $gap;
-        padding-inline: $gutter;
-
-        > ::slotted(a) {
-          /* stylelint-disable-next-line declaration-no-important */
-          display: grid !important;
-          box-sizing: border-box;
-          flex-basis: clamp(220px, 65vw, 400px);
-          flex-shrink: 0;
-          align-content: start;
-          block-size: auto;
-
-          // override web component internal padding and rely on gap instead
-          padding-inline: 0;
-
-          scroll-margin: $gutter;
-          scroll-snap-align: start;
-        }
-
-        > ::slotted(#{$c4d-prefix}-card-group-item) {
-          display: grid;
-          box-sizing: border-box;
-          flex-basis: clamp(220px, 65vw, 400px);
-          flex-shrink: 0;
-          align-content: start;
-
-          @include breakpoint-down('md') {
-            align-content: stretch;
-          }
-
-          block-size: auto;
-
-          // // override web component internal padding and rely on gap instead
-          padding-inline: 0;
-
-          scroll-margin: $gutter;
-          scroll-snap-align: start;
-        }
-      }
+  // stylelint-disable-next-line no-duplicate-selectors
+  :host(#{$c4d-prefix}-card-group-item) {
+    @include breakpoint-down('md') {
+      scroll-snap-align: start;
     }
   }
 

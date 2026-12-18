@@ -1,7 +1,7 @@
 /**
  * @license
  *
- * Copyright IBM Corp. 2020, 2024
+ * Copyright IBM Corp. 2020, 2026
  *
  * This source code is licensed under the Apache-2.0 license found in the
  * LICENSE file in the root directory of this source tree.
@@ -26,7 +26,6 @@ import textNullable from '../../../../.storybook/knob-text-nullable';
 import readme from './README.stories.react.mdx';
 import imgXlg4x3 from '../../../../.storybook/storybook-images/assets/1312/fpo--4x3--1312x984--003.jpg';
 import logoMicrosoft2x1 from '../../../../.storybook/storybook-images/assets/logos/logo-microsoft--2x1.png';
-import { PICTOGRAM_PLACEMENT } from '../defs';
 
 import { CTA_TYPE } from '../../cta/defs';
 import {
@@ -174,17 +173,11 @@ Default.story = {
   },
 };
 
-const pictogramPlacements = {
-  [PICTOGRAM_PLACEMENT.TOP]: PICTOGRAM_PLACEMENT.TOP,
-  [PICTOGRAM_PLACEMENT.BOTTOM]: PICTOGRAM_PLACEMENT.BOTTOM,
-};
-
 export const Pictogram = (args) => {
-  const { href, heading, copy, tagGroup, pictogramPlacement, cardStyles } =
+  const { href, heading, copy, tagGroup, cardStyles } =
     args?.PictogramCard ?? {};
   return (
     <C4DCard
-      pictogramPlacement={pictogramPlacement}
       href={href || undefined}
       colorScheme={cardStyles === 'Inverse card' ? 'inverse' : ''}>
       <C4DCardHeading>{heading}</C4DCardHeading>
@@ -206,17 +199,11 @@ Pictogram.story = {
   parameters: {
     knobs: {
       PictogramCard: () => {
-        const pictogramPlacement = select(
-          'Pictogram position:',
-          pictogramPlacements,
-          pictogramPlacements.bottom
-        );
         const copy = textNullable(
           'Body copy:',
           'Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat'
         );
         return {
-          pictogramPlacement,
           heading: textNullable('Heading:', 'Aerospace and defence'),
           copy,
           href: 'https://example.com',

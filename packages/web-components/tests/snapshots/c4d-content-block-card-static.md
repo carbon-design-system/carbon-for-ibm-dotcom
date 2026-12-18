@@ -10,7 +10,6 @@
     color-scheme=""
     data-autoid="c4d--card-group-item"
     grid-mode="default"
-    pictogram-placement="bottom"
     size="md"
   >
   </c4d-card-group-item>
@@ -77,7 +76,6 @@
     color-scheme=""
     data-autoid="c4d--card-group-item"
     grid-mode="default"
-    pictogram-placement="bottom"
     size="md"
   >
     heading-foo
@@ -92,7 +90,6 @@
       data-autoid="c4d--card-group-item"
       grid-mode="default"
       href="https://example.com"
-      pictogram-placement="bottom"
       size="md"
     >
       <c4d-card-heading
@@ -114,7 +111,7 @@
       </p>
       <c4d-card-footer
         color-scheme=""
-        cta-type=""
+        cta-type="local"
         data-autoid="c4d--card-footer"
         icon-placement="right"
         parent-href="https://example.com"

@@ -58,19 +58,12 @@ class C4DCardGroupItem extends C4DCard {
   }
 
   render(): TemplateResult<1> {
-    return this._hasPictogram
-      ? html`
-          <div part="container">
-            ${this._renderInner()} ${this._renderArrow()}
-            <div part="after"></div>
-          </div>
-        `
-      : html`
-          <div part="container">
-            ${this._renderInner()}
-            <div part="after"></div>
-          </div>
-        `;
+    return html`
+      <div part="container">
+        ${this._renderInner()}
+        <div part="after"></div>
+      </div>
+    `;
   }
 
   static styles = styles;
