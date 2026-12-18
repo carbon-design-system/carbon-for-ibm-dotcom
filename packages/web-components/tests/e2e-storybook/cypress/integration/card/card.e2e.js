@@ -184,8 +184,6 @@ const _tests = {
       cy.get(_selectorBase).should('have.attr', 'color-scheme', 'inverse');
       // converted HEX var(--cds-inverse-02, #393939) to RGB
       cy.get(_selectorBase)
-        .shadow()
-        .find('.cds--card')
         .should('have.css', 'background-color')
         .and('equal', 'rgb(57, 57, 57)');
 

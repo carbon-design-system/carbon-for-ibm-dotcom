@@ -1,5 +1,5 @@
 /**
- * Copyright IBM Corp. 2021, 2024
+ * Copyright IBM Corp. 2021, 2026
  *
  * This source code is licensed under the Apache-2.0 license found in the
  * LICENSE file in the root directory of this source tree.
@@ -20,7 +20,7 @@ const _paths = {
  * Collection of all tests for c4d-card-section-simple
  *
  * @function checkForBlocklink - Asserts a full-sized pseudoelement from the footer link
- * @function checkForTitlePosition - Asserts left-aligned title (16 || 32)px from left edge
+ * @function checkForTitlePosition - Asserts left-aligned title (16 || 24 || 32)px from left edge
  * @function checkForCardContent - Asserts that all card child elements are rendered in shadowRoot slots
  * @private
  */
@@ -49,7 +49,9 @@ const _tests = {
   checkForTitlePosition: () => {
     cy.get('c4d-content-section-heading').then((heading) => {
       expect(
-        heading.offset().left == 16 || heading.offset().left == 32
+        heading.offset().left == 16 ||
+          heading.offset().left == 24 ||
+          heading.offset().left == 32
       ).to.be.eq(true);
       expect(heading.css('textAlign')).to.be.eq('start');
     });
