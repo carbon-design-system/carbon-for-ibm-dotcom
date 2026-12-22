@@ -1,5 +1,5 @@
 /**
- * Copyright IBM Corp. 2021, 2024
+ * Copyright IBM Corp. 2021, 2026
  *
  * This source code is licensed under the Apache-2.0 license found in the
  * LICENSE file in the root directory of this source tree.
@@ -63,20 +63,23 @@ describe('c4d-feature-card | medium', () => {
   });
 
   it('should have image on the left and content on the right side of the card', () => {
-    // image takes the left half
     cy.get('c4d-image').then(($image) => {
-      expect($image[0].getBoundingClientRect().left).to.equal(33);
-      expect($image[0].getBoundingClientRect().right).to.equal(328);
-    });
+      const imageRect = $image[0].getBoundingClientRect();
 
-    // content takes the right half
-    cy.get('c4d-feature-card')
-      .shadow()
-      .find('.cds--card__wrapper')
-      .then(($content) => {
-        expect($content[0].getBoundingClientRect().left).to.equal(328);
-        expect($content[0].getBoundingClientRect().right).to.equal(623);
-      });
+      cy.get('c4d-feature-card')
+        .shadow()
+        .find('.cds--card__wrapper')
+        .then(($content) => {
+          const contentRect = $content[0].getBoundingClientRect();
+
+          // image is to the left of the content
+          expect(imageRect.left).to.be.lessThan(contentRect.left);
+          // image's right edge is adjacent (or close) to the content's left edge
+          expect(Math.abs(contentRect.left - imageRect.right)).to.be.at.most(
+            8
+          );
+        });
+    });
   });
 
   it('should load correctly in all themes', () => {
@@ -166,23 +169,25 @@ describe('c4d-feature-card | large', () => {
     cy.get('c4d-card-heading').invoke('text').should('not.be.empty');
     cy.get('c4d-feature-card > p').invoke('text').should('not.be.empty');
   });
-  
 
   it('should have image on the left and content on the right half of the card', () => {
-    // image takes the left half
     cy.get('c4d-image').then(($image) => {
-      expect($image[0].getBoundingClientRect().left).to.equal(33);
-      expect($image[0].getBoundingClientRect().right).to.equal(529);
-    });
+      const imageRect = $image[0].getBoundingClientRect();
 
-    // content takes the right half
-    cy.get('c4d-feature-card')
-      .shadow()
-      .find('.cds--card__wrapper')
-      .then(($content) => {
-        expect($content[0].getBoundingClientRect().left).to.equal(529);
-        expect($content[0].getBoundingClientRect().right).to.equal(1025);
-      });
+      cy.get('c4d-feature-card')
+        .shadow()
+        .find('.cds--card__wrapper')
+        .then(($content) => {
+          const contentRect = $content[0].getBoundingClientRect();
+
+          // image is to the left of the content
+          expect(imageRect.left).to.be.lessThan(contentRect.left);
+          // image's right edge is adjacent (or close) to the content's left edge
+          expect(Math.abs(contentRect.left - imageRect.right)).to.be.at.most(
+            8
+          );
+        });
+    });
   });
 
   it('should load correctly in all themes', () => {

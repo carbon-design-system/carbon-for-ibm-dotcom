@@ -50,7 +50,7 @@ const _selectors = {
   heading: `${_selectorBase} [data-autoid="c4d--card-heading"]`,
   footer: `${_selectorBase} [data-autoid="c4d--card-footer"]`,
   image: `${_selectorBase} [data-autoid="c4d--image"]`,
-  tagGroup: `${_selectorBase} div`,
+  tagGroup: `${_selectorBase} cds-tag`,
   copy: `${_selectorBase} p`,
 };
 
@@ -107,7 +107,7 @@ const _tests = {
       });
     }
   },
-  checkClickableCard: (pictogram) => {
+  checkClickableCard: (pictogram = false, isStatic = false) => {
     if (pictogram) {
       it('should check for link', () => {
         cy.get('c4d-card').should('have.attr', 'href');
@@ -123,22 +123,24 @@ const _tests = {
           });
       });
 
-      it("should check that the footer's pseudo class takes up entire card to be clickable", () => {
-        cy.get('c4d-card > c4d-card-footer')
-          .shadow()
-          .find('a')
-          .then(($els) => {
-            const win = $els[0].ownerDocument.defaultView;
-            const after = win.getComputedStyle($els[0], ':after');
-            const positionValue = after.getPropertyValue('position');
-            const insetValue = after.getPropertyValue('inset');
+      if (!isStatic) {
+        it("should check that the footer's pseudo class takes up entire card to be clickable", () => {
+          cy.get('c4d-card > c4d-card-footer')
+            .shadow()
+            .find('a')
+            .then(($els) => {
+              const win = $els[0].ownerDocument.defaultView;
+              const after = win.getComputedStyle($els[0], ':after');
+              const positionValue = after.getPropertyValue('position');
+              const insetValue = after.getPropertyValue('inset');
 
-            expect(positionValue).to.eq('absolute');
-            if (Cypress.browser.name !== 'firefox') {
-              expect(insetValue).to.eq('0px');
-            }
-          });
-      });
+              expect(positionValue).to.eq('absolute');
+              if (Cypress.browser.name !== 'firefox') {
+                expect(insetValue).to.eq('0px');
+              }
+            });
+        });
+      }
     }
   },
   checkTabbableCard: () => {
@@ -192,30 +194,11 @@ const _tests = {
       cy.takeSnapshots();
     });
   },
-  pictogramPosition: (position, groupId = '') => {
-    if (position === 'top') {
-      it('should check for pictogram at the top', () => {
-        cy.visit(`${_pathPictogram}&knob-Pictogram%20position:${groupId}=top`);
-        cy.get('c4d-card').should('have.attr', 'pictogram-placement', 'top');
-        cy.get('c4d-card svg').then(($content) => {
-          expect($content[0].getBoundingClientRect().top).to.equal(33);
-          expect($content[0].getBoundingClientRect().bottom).to.equal(81);
-        });
-      });
-    } else {
-      it('should check for pictogram at the bottom', () => {
-        cy.visit(
-          `${_pathPictogram}&knob-Pictogram%20position:${groupId}=bottom`
-        );
-        cy.get('c4d-card').should('have.attr', 'pictogram-placement', 'bottom');
-        // With a fine pointer the copy is hidden until hover (#12218), so the
-        // card is shorter and the pictogram sits higher.
-        cy.get('c4d-card svg').then(($content) => {
-          expect($content[0].getBoundingClientRect().top).to.equal(186);
-          expect($content[0].getBoundingClientRect().bottom).to.equal(234);
-        });
-      });
-    }
+  checkPictogramRenders: () => {
+    it('should check for pictogram at the top', () => {
+      cy.visit(`${_pathPictogram}`);
+      cy.get('c4d-card svg').should('be.visible');
+    });
   },
 };
 
@@ -246,8 +229,7 @@ describe('c4d-card | pictogram (desktop)', () => {
   });
 
   _tests.checkClickableCard(true);
-  _tests.pictogramPosition('top', '_pictogram');
-  _tests.pictogramPosition('bottom', '_pictogram');
+  _tests.checkPictogramRenders();
   _tests.checkInverseRenders(
     `${_pathPictogram}&knob-Card%20style:${groupId}=Inverse%20card`
   );
@@ -264,7 +246,7 @@ describe('c4d-card | static (desktop)', () => {
   });
 
   _tests.checkTextRenders();
-  _tests.checkClickableCard();
+  _tests.checkClickableCard(false, true);
   _tests.checkImageRenders(_pathStatic, groupId);
   _tests.checkTagGroupRenders(_pathStatic, groupId);
   it('should render correctly in all themes', _tests.screenshotThemes);

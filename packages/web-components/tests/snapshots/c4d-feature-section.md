@@ -6,7 +6,7 @@
 
 ```
 <div
-  class="cds--card cds--feature-card__card cds--feature-section cds--grid cds--tile"
+  class="cds--card cds--feature-card__card cds--feature-section cds--grid"
   part="grid grid--wrapper"
 >
   <div
@@ -57,7 +57,7 @@
 
 ```
 <div
-  class="cds--card cds--feature-card__card cds--feature-section cds--grid cds--tile"
+  class="cds--card cds--feature-card__card cds--feature-section cds--grid"
   part="grid grid--wrapper"
 >
   <div

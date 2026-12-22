@@ -162,20 +162,17 @@ const longHeadingCardGroupItem = (
   `;
 };
 
-const pictogramCard = (colorScheme, hideDescription = false) => {
+const pictogramCard = (colorScheme) => {
   return html`
     <c4d-card-group-item
       href="https://example.com"
-      pictogram-placement="bottom"
       color-scheme=${colorSchemeMap[colorScheme]}>
       <c4d-card-heading>Aerospace and defence</c4d-card-heading>
-      ${hideDescription
-        ? ''
-        : html` <p>
-            Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris
-            nisi ut aliquip ex ea commodo consequat. Ut enim ad minim veniam,
-            quis nostrud exercitation.
-          </p>`}
+      <p>
+        Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi
+        ut aliquip ex ea commodo consequat. Ut enim ad minim veniam, quis
+        nostrud exercitation.
+      </p>
       <svg
         slot="pictogram"
         focusable="false"
@@ -271,7 +268,6 @@ export const Default = (args) => {
     cta,
     addCta,
     colorScheme,
-    hideDescription,
   } = args?.CardGroup ?? {};
 
   const allCards: object[] = [];
@@ -302,7 +298,7 @@ export const Default = (args) => {
 
   if (cardType === 'Card - pictogram') {
     for (let i = 0; i < cards; i++) {
-      allCards.push(pictogramCard(colorScheme, hideDescription));
+      allCards.push(pictogramCard(colorScheme));
     }
   }
 
@@ -337,11 +333,7 @@ export const Default = (args) => {
   }
 
   return html`
-    <c4d-card-group
-      grid-mode=${gridMode}
-      ?pictograms=${cardType === 'Card - pictogram'}>
-      ${allCards}
-    </c4d-card-group>
+    <c4d-card-group grid-mode=${gridMode}> ${allCards} </c4d-card-group>
   `;
 };
 
@@ -531,10 +523,6 @@ export default {
           ['Regular', 'Inverse'],
           'Regular'
         );
-        const hideDescription =
-          cardType === 'Card - pictogram'
-            ? boolean('Hide description', false)
-            : false;
         return {
           cardType,
           media,
@@ -544,7 +532,6 @@ export default {
           gridMode,
           cta,
           colorScheme,
-          hideDescription,
         };
       },
     },

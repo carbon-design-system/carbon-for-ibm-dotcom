@@ -5,17 +5,13 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-@use '@carbon/styles/scss/breakpoint' as *;
-@use '@carbon/styles/scss/colors' as *;
+@use '@carbon/styles/scss/border-radius' as *;
 @use '@carbon/styles/scss/config' as *;
 @use '@carbon/styles/scss/motion' as *;
 @use '@carbon/styles/scss/spacing' as *;
 @use '../../globals/type' as *;
-@use '@carbon/styles/scss/components/tag/index' as *;
-@use '@carbon/styles/scss/components/tile/index' as *;
 @use '@carbon/styles/scss/theme' as *;
 @use '@carbon/styles/scss/utilities/convert' as *;
-@use '@carbon/styles/scss/motion' as *;
 @use '../../globals/vars' as *;
 @use '../../globals/imports' as *;
 @use '../../globals/utils/content-width' as *;
@@ -23,408 +19,174 @@
 @use '../lightbox-media-viewer/lightbox-media-viewer';
 @use '../link-with-icon/link-with-icon';
 
+// Keep the include order in sync with the cascade.
 @mixin card {
-  .#{$prefix}--card,
+  @include -card-base;
+  @include -card-hosts;
+  @include -card-aspect-ratios;
+  @include -card-eyebrow;
+  @include -card-footer;
+  @include -card-inverse;
+  @include -card-headings;
+  @include -card-disabled;
+  @include -card-image-zoom;
+}
+
+@mixin card-surface {
+  // Only a card that is entirely clickable shows the focus outline. Static
+  // cards leave focus to their own links. `:where()` keeps the specificity the
+  // same as a plain `:focus-within`, so component overrides still win.
+  &:where(.#{$prefix}--card--link, .#{$prefix}--card--cta-action):where(
+      :not(.#{$prefix}--link--disabled)
+    ):focus-within {
+    outline: 2px solid $focus;
+    outline-offset: 1px;
+  }
+
+  .#{$prefix}--card__wrapper {
+    display: flex;
+    flex: 1;
+    justify-content: space-between;
+    min-block-size: $spacing-13;
+
+    @include ratio-base(2, 1, false);
+  }
+
+  .#{$prefix}--card__eyebrow-wrapper--empty,
+  .#{$prefix}--card__pictogram-wrapper--empty,
+  .#{$prefix}--card__footer-wrapper--empty {
+    display: none;
+  }
+
+  .#{$prefix}--card__content {
+    display: flex;
+    flex-direction: column;
+    gap: $spacing-03;
+    inline-size: 100%;
+    padding-block: $spacing-05;
+    padding-inline: $spacing-06;
+  }
+
+  .#{$prefix}--card__copy {
+    @include type-style('body-02');
+
+    color: $text-primary;
+    max-inline-size: to-rem(640px);
+  }
+
+  .#{$prefix}--card__link::after {
+    position: absolute;
+    content: '';
+    inset: 0;
+  }
+
+  .#{$prefix}--card__footer-wrapper {
+    margin-block-start: auto;
+    margin-inline-end: -$spacing-03;
+  }
+
+  ::slotted(#{$c4d-prefix}-card-heading) {
+    @include type-style('heading-02');
+  }
+}
+
+@mixin -card-base {
+  .#{$prefix}--card {
+    position: relative;
+    display: flex;
+    overflow: clip;
+    flex-direction: column;
+    justify-content: space-between;
+    border-radius: $border-radius-08;
+    background-color: $layer-01;
+    block-size: 100%;
+    inline-size: 100%;
+    min-inline-size: to-rem(128px);
+    transition: background-color $duration-moderate-01
+      motion(standard, productive);
+
+    &:has(a[href]:not([disabled])) {
+      cursor: pointer;
+
+      &:hover {
+        background-color: $layer-hover-01;
+      }
+
+      &:active {
+        background-color: $layer-active-01;
+      }
+    }
+
+    @include card-surface;
+  }
+}
+
+@mixin -card-hosts {
+  // Hosts size the card. The inner card provides the visible surface.
   :host(#{$c4d-prefix}-card),
   :host(#{$c4d-prefix}-region-item) .#{$prefix}--link,
   :host(#{$c4d-prefix}-card-cta),
   :host(#{$c4d-prefix}-card-in-card),
   :host(#{$c4d-prefix}-card-group-item),
-  :host(#{$c4d-prefix}-card-group-item) .#{$prefix}--card,
-  :host(#{$c4d-prefix}-content-group-cards-item),
-  :host(#{$c4d-prefix}-content-group-cards-item) .#{$prefix}--card {
-    // Declarations before mixin call to avoid mixed-decls deprecation (Sass 1.79):
-    // tile() emits @media (prefers-contrast) and @media (prefers-reduced-motion)
-    // nested rules; bare declarations after nested rules trigger the warning.
+  :host(#{$c4d-prefix}-content-group-cards-item) {
     position: relative;
     display: flex;
     flex-direction: column;
-    padding: 0;
-    background-color: $layer-01;
     block-size: 100%;
     inline-size: 100%;
+    min-inline-size: to-rem(128px);
     text-decoration: none;
-    transition: $duration-moderate-01 motion(standard, productive);
 
-    @include tile($enable-experimental-tile-contrast: true);
-
-    &:focus-within {
-      .#{$prefix}--tile--clickable {
-        position: relative;
-        z-index: 2;
-        outline: $spacing-01 solid $focus;
-        outline-offset: -#{$spacing-01};
+    // Logo cards
+    &[logo] {
+      .#{$prefix}--card__image-wrapper {
+        padding-block-start: $spacing-06;
+        padding-inline: $spacing-06;
       }
 
-      ::slotted(#{$c4d-prefix}-image),
-      ::slotted(#{$c4d-prefix}-card-cta-image),
-      .#{$prefix}--card__img,
-      .#{$prefix}--image {
-        z-index: -1;
+      // The card is the logo's background
+      ::slotted(#{$c4d-prefix}-image-logo) {
+        margin: 0;
+        background-color: transparent;
       }
     }
 
-    &:focus,
-    &:visited,
-    &:active {
-      position: relative;
-      z-index: 2;
-      text-decoration: none;
-
-      ::slotted(#{$c4d-prefix}-image),
-      .#{$prefix}--image {
-        z-index: -1;
-      }
-    }
-
-    ::slotted(#{$c4d-prefix}-image),
-    ::slotted(#{$c4d-prefix}-card-cta-image) {
-      position: relative;
-      @media screen and (prefers-reduced-motion: reduce) {
-        &::before {
-          position: absolute;
-          background-color: $border-inverse;
-          content: '';
-          inset: 0;
-          opacity: 0;
-          transition: none;
-        }
-      }
-
-      &::before {
-        position: absolute;
-        background-color: $border-inverse;
-        content: '';
-        inset: 0;
-        opacity: 0;
-        transition: $duration-moderate-01 motion(standard, productive);
-      }
-    }
-
-    &:not([disabled]) .#{$prefix}--card.#{$prefix}--tile {
-      padding: 0;
-      transition: $duration-moderate-01 motion(standard, productive);
-
-      &:hover {
-        #{$c4d-prefix}-image,
-        ::slotted(#{$c4d-prefix}-image),
-        ::slotted(#{$c4d-prefix}-card-cta-image) {
-          &::after {
-            position: absolute;
-            background: $overlay;
-            block-size: 100%;
-            content: '';
-            inline-size: 100%;
-            inset-block-start: 0;
-            opacity: 16%;
-          }
-        }
-      }
-    }
-
-    .#{$prefix}--card {
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-
-    .#{$prefix}--card__wrapper {
-      display: flex;
-      flex: 1;
-      justify-content: space-between;
-      min-block-size: $spacing-13;
-      transition: $duration-moderate-01 motion(standard, productive);
-
-      @include ratio-base(2, 1, false);
-    }
-
-    .#{$prefix}--card__content {
-      display: flex;
-      flex-direction: column;
-      padding: $spacing-05;
-      inline-size: 100%;
-    }
-
-    .#{$prefix}--card__heading {
-      // Declarations before mixin to avoid mixed-decls (Sass 1.79):
-      // type-style() expands to @media nested rules.
-      margin-block-end: $spacing-10;
-
-      @include type-style('fluid-heading-03', true);
-    }
-
-    .#{$prefix}--card__heading,
-    .#{$prefix}--card__copy {
-      color: $text-primary;
-      max-inline-size: to-rem(640px);
-      padding-inline-end: 10%;
-
-      @include breakpoint(md) {
-        padding-inline-end: $spacing-07;
-      }
-    }
-
-    .#{$prefix}--card__copy {
-      @include type-style('body-02');
-
-      margin-block-end: $spacing-07;
-    }
-
-    .#{$prefix}--card__img {
-      transition: $duration-moderate-01 motion(standard, productive);
-    }
-
-    .#{$prefix}--card__link::after {
-      position: absolute;
-      content: '';
-      inset: 0;
-    }
-
-    .#{$prefix}--card__footer-wrapper {
-      margin-block-start: auto;
-    }
-
-    .#{$prefix}--card__link {
-      svg {
-        transform-origin: center;
-        transition: transform $duration-moderate-01
-          motion('standard', 'productive');
-      }
-
-      /* stylelint-disable a11y/media-prefers-reduced-motion */
-      @media screen and (prefers-reduced-motion: reduce) {
-        svg {
-          transition: none;
-        }
-      }
-      /* stylelint-enable a11y/media-prefers-reduced-motion */
-      &:hover {
-        svg {
-          transform: scale(1.1);
-        }
-      }
-    }
-  }
-
-  // Gutter space for mobile view
-  :host(#{$c4d-prefix}-content-group-cards-item) {
-    @include breakpoint-down(md) {
-      inline-size: auto;
-      margin-inline: $spacing-05;
-    }
-  }
-
-  // Card with pictogram placement style
-  :host(#{$c4d-prefix}-card-group-item),
-  :host(#{$c4d-prefix}-card-in-card),
-  :host(#{$c4d-prefix}-card-cta),
-  :host(#{$c4d-prefix}-card) {
-    outline: none;
-
-    .#{$prefix}--card__pictogram {
-      display: flex;
-
-      ::slotted(#{$c4d-prefix}-card-heading) {
-        margin-block-end: 0;
-        padding-block-start: $spacing-07;
-
-        @include breakpoint(md) {
-          display: flex;
-          flex: 1;
-          padding-inline-start: 0;
-        }
-      }
-    }
-
-    .#{$prefix}--card__pictogram-wrapper {
-      display: flex;
-    }
-
-    &[pictogram] .#{$prefix}--card {
-      ::slotted(#{$c4d-prefix}-card-heading) {
-        padding-block-start: 0;
-      }
-
-      ::slotted(svg[slot='pictogram']) {
-        margin-inline-start: 0;
-      }
-
-      .#{$prefix}--card__content {
-        position: relative;
-      }
-
-      .#{$prefix}--card__copy {
-        margin-block: $spacing-07 0;
-      }
-
-      svg {
-        position: absolute;
-        color: $link-primary;
-        inset-block-end: $spacing-05;
-        inset-inline-end: $spacing-05;
-      }
-    }
-
-    &[pictogram] {
-      &[pictogram-placement='top'] .#{$prefix}--card {
-        ::slotted(#{$c4d-prefix}-card-heading) {
-          align-items: flex-end;
-          margin-block: auto 0;
-        }
-
-        .#{$prefix}--card__copy {
-          margin-block-start: $spacing-07;
-        }
-
-        ::slotted(svg[slot='pictogram']) {
-          margin-block-end: $spacing-07;
-        }
-      }
-
-      &[pictogram-placement='bottom'] .#{$prefix}--card {
-        ::slotted(#{$c4d-prefix}-card-heading) {
-          align-items: flex-start;
-        }
-
-        .#{$prefix}--card__content {
-          padding-block-end: $spacing-10;
-        }
-
-        .#{$prefix}--card__pictogram-wrapper {
-          position: absolute;
-          inset-block-end: $spacing-05;
-          inset-inline-start: $spacing-05;
-        }
-
-        .#{$prefix}--card__copy {
-          margin-block-end: $spacing-07;
-        }
-
-        ::slotted(svg[slot='pictogram']) {
-          align-items: flex-end;
-          margin-block-start: auto;
-        }
-      }
-    }
-
+    // Pictogram cards
     ::slotted(svg[slot='pictogram']) {
-      // margin-inline-start default (sm = smallest bp, no @media wrapper) must
-      // come before the breakpoint(md) @media rule to avoid mixed-decls (Sass 1.79).
-      fill: currentColor;
-      margin-inline-start: $spacing-05;
-
-      @include breakpoint(md) {
-        margin-inline-start: 0;
-      }
+      display: block;
+      fill: currentcolor;
     }
 
     &[color-scheme='inverse'] {
-      .#{$prefix}--card svg,
+      .#{$prefix}--card .#{$prefix}--card__link,
       ::slotted(svg[slot='pictogram']) {
         color: $link-inverse;
       }
     }
-
-    .#{$prefix}--card__copy {
-      display: flex;
-      flex-direction: column;
-      gap: $spacing-05;
-
-      &[hidden] {
-        // Need important to force [hidden] to really mean hidden above many
-        // other variants setting display.
-        /* stylelint-disable declaration-no-important */
-        display: none !important;
-      }
-    }
-
-    //Replicating V1 hover behavior
-    @media (pointer: fine) {
-      &[pictogram-placement='top'] .#{$prefix}--card,
-      &[pictogram-placement='bottom'] .#{$prefix}--card {
-        .#{$prefix}--card__motion {
-          ::slotted(#{$c4d-prefix}-card-heading) {
-            padding-block-start: 0;
-
-            @include breakpoint('md') {
-              /* stylelint-disable value-no-vendor-prefix, property-no-vendor-prefix */
-              display: -webkit-box;
-              /* stylelint-enable value-no-vendor-prefix, property-no-vendor-prefix */
-              overflow: hidden;
-              -webkit-box-orient: vertical;
-              -webkit-line-clamp: 3;
-              max-inline-size: calc(100% - #{$spacing-10});
-              opacity: 1;
-              transform: translate3d(0, 0, 0);
-              transition: all $duration-moderate-02 motion(standard, productive)
-                0.25s;
-            }
-          }
-
-          .#{$prefix}--card__copy {
-            margin-block: $spacing-07 0;
-
-            @include breakpoint('md') {
-              margin-block-start: 0;
-              opacity: 0;
-              transform: translate3d(0, -16px, 0);
-              transition: all $duration-moderate-02 motion(standard, productive);
-              visibility: hidden;
-            }
-          }
-        }
-
-        &:hover,
-        &:focus {
-          .#{$prefix}--card__motion {
-            ::slotted(#{$c4d-prefix}-card-heading) {
-              @include breakpoint('md') {
-                opacity: 0;
-                transform: translate3d(0, 16px, 0);
-                transition-delay: 0s;
-              }
-            }
-
-            .#{$prefix}--card__copy {
-              @include breakpoint('md') {
-                display: grid;
-                overflow: hidden;
-                opacity: 1;
-                transform: translate3d(0, 0, 0);
-                transition-delay: 0.2s;
-                visibility: visible;
-              }
-            }
-          }
-        }
-      }
-
-      &[pictogram-placement='top'] .#{$prefix}--card {
-        .#{$prefix}--card__motion {
-          ::slotted(#{$c4d-prefix}-card-heading) {
-            @include breakpoint('md') {
-              position: absolute;
-              display: flow-root;
-              inset-block-end: $spacing-05;
-            }
-          }
-
-          .#{$prefix}--card__copy {
-            @include breakpoint('md') {
-              margin-block-start: $spacing-07;
-            }
-          }
-
-          ::slotted(svg[slot='pictogram']) {
-            @include breakpoint('md') {
-              margin-block-end: 0;
-            }
-          }
-        }
-      }
-    }
   }
 
+  // Linked cards and light backgrounds
+  :host(#{$c4d-prefix}-card),
+  :host(#{$c4d-prefix}-card-group-item) {
+    &[href]:not([disabled], [color-scheme='inverse']) {
+      .#{$prefix}--card.#{$prefix}--card--link {
+        &:hover {
+          background-color: $layer-hover;
+        }
+
+        &:active {
+          background-color: $layer-active;
+        }
+      }
+    }
+
+    &[color-scheme='light'] .#{$prefix}--card {
+      background-color: $layer-02;
+    }
+  }
+}
+
+@mixin -card-aspect-ratios {
   :host(#{$c4d-prefix}-card[aspect-ratio='1:1']) .#{$prefix}--card__wrapper {
     @include ratio-base(1, 1, false);
   }
@@ -440,203 +202,41 @@
   :host(#{$c4d-prefix}-card[aspect-ratio='16:9']) .#{$prefix}--card__wrapper {
     @include ratio-base(16, 9, false);
   }
-  .#{$prefix}--card.#{$prefix}--card--light {
-    background-color: $layer-02;
-  }
+}
 
-  .#{$prefix}--card--border {
-    border: 1px solid $layer-accent-01;
-  }
-
-  // FIXME: CardLink is being used as Card in React, need to separate this
-  .#{$prefix}--card__CTA.#{$prefix}--card__CardCTA .#{$prefix}--card__heading {
-    @include type-style('fluid-heading-03', true);
-  }
-
-  // static card
-
-  :host(#{$c4d-prefix}-card),
-  :host(#{$c4d-prefix}-card-group-item) {
-    &:not([href]) {
-      .#{$prefix}--card .#{$prefix}--card__copy {
-        margin-block-end: $spacing-01;
-      }
-
-      .#{$prefix}--card.#{$prefix}--tile ::slotted(#{$c4d-prefix}-image) {
-        &::after {
-          display: none;
-        }
-      }
-
-      &:focus-within ::slotted(#{$c4d-prefix}-image) {
-        z-index: 0;
-      }
-
-      ::slotted(#{$c4d-prefix}-card-heading) {
-        margin-block-end: auto;
-        padding-block-end: $spacing-10;
-      }
-
-      ::slotted(#{$c4d-prefix}-card-footer) {
-        display: inline-flex;
-        margin-block-start: $spacing-07;
-
-        &::after {
-          position: relative;
-        }
-      }
-    }
-
-    &[color-scheme='light'] {
-      &,
-      &:hover {
-        .#{$prefix}--card__wrapper {
-          background-color: $layer-02;
-          transition: $duration-moderate-01 motion(standard, productive);
-        }
-      }
-
-      &[href] {
-        :hover {
-          .#{$prefix}--card__wrapper {
-            background-color: $background-hover;
-          }
-        }
-
-        &:active,
-        a:active {
-          outline: none;
-        }
-      }
-    }
-
-    // Logo card
-    &[logo] {
-      .#{$prefix}--card {
-        background-color: $layer-02;
-      }
-
-      .#{$prefix}--card__copy {
-        margin-block-end: $spacing-05;
-      }
-
-      &:hover {
-        border-color: $toggle-off;
-
-        .#{$prefix}--card__wrapper {
-          background-color: $layer-02;
-        }
-      }
-
-      &:active {
-        border-color: $border-inverse;
-      }
-
-      ::slotted(#{$c4d-prefix}-card-footer) {
-        block-size: 0;
-      }
-    }
-
-    &[href][logo] {
-      &:hover {
-        .#{$prefix}--card__wrapper {
-          background-color: $layer-02;
-        }
-      }
-    }
-  }
-
-  :host(#{$c4d-prefix}-card[link]) {
-    ::slotted(#{$c4d-prefix}-card-heading) {
-      // margin-block-end before type-style() to avoid mixed-decls (Sass 1.79).
-      margin-block-end: 0;
-
-      @include type-style('heading-02');
-    }
-
-    .#{$prefix}--card .#{$prefix}--card__copy {
-      margin-block-start: 0;
-    }
-  }
-
-  :host(#{$c4d-prefix}-card-cta),
-  :host(#{$c4d-prefix}-card-link-cta),
-  :host(#{$c4d-prefix}-card-link) {
-    outline: none;
-  }
-
-  :host(#{$c4d-prefix}-card-eyebrow),
-  .#{$prefix}--card__eyebrow {
-    // Declarations before mixin calls to avoid mixed-decls (Sass 1.79):
-    // content-width() and type-style() expand to @media nested rules.
-    display: block;
+@mixin -card-eyebrow {
+  :host(#{$c4d-prefix}-card-eyebrow) {
     color: $text-secondary;
-    margin-block-end: $spacing-03;
 
     @include content-width;
     @include type-style('label-02');
   }
+}
 
+@mixin -card-footer {
+  // Shared footer layout
   :host(#{$c4d-prefix}-card-footer),
   :host(#{$c4d-prefix}-card-cta-footer),
-  :host(#{$c4d-prefix}-card-in-card-footer),
   :host(#{$c4d-prefix}-feature-card-footer),
   :host(#{$c4d-prefix}-feature-cta-footer) {
     display: flex;
     align-items: flex-end;
     margin-block-start: auto;
-
-    &:focus-visible {
-      outline: none;
-    }
   }
 
-  :host(#{$c4d-prefix}-card-footer) {
-    .#{$prefix}--link-with-icon.#{$prefix}--link-with-icon--inline-icon {
-      display: flex;
-
-      svg,
-      ::slotted(svg[slot='icon']) {
-        display: block;
-      }
-    }
-  }
-
+  // Link states, hit area, copy and icons
   .#{$prefix}--card .#{$prefix}--card__footer,
   :host(#{$c4d-prefix}-card-footer) a,
   :host(#{$c4d-prefix}-card-cta-footer) a,
-  :host(#{$c4d-prefix}-card-in-card-footer) a,
   :host(#{$c4d-prefix}-feature-card-footer) a,
   :host(#{$c4d-prefix}-feature-cta-footer) a {
-    text-decoration: none;
-
-    &:focus {
-      outline: none;
-    }
-
-    &:hover {
-      text-decoration: none;
-
-      svg,
-      ::slotted(svg[slot='icon']) {
-        transform: scale(1.1);
-      }
-    }
-
-    span {
-      flex: none;
-    }
-
-    &::after {
-      position: absolute;
-      z-index: 1;
-      content: '';
-      inset: 0;
-    }
+    display: flex;
+    align-items: center;
 
     .#{$prefix}--card__cta__copy {
       margin-inline-end: $spacing-03;
       max-inline-size: calc(100% - 20px - #{$spacing-03});
+
       @include type-style('body-02');
     }
 
@@ -644,32 +244,12 @@
       margin-block-end: -$spacing-01;
       max-inline-size: calc(100% - 20px);
     }
-
-    svg,
-    ::slotted(svg[slot='icon']) {
-      display: block;
-      margin-inline-start: 0;
-      min-inline-size: 20px;
-      transform-origin: center;
-      transition: transform $duration-moderate-01
-        motion('standard', 'productive');
-
-      /* stylelint-disable a11y/media-prefers-reduced-motion */
-      @media screen and (prefers-reduced-motion: reduce) {
-        transition: none;
-      }
-      /* stylelint-enable a11y/media-prefers-reduced-motion */
-    }
   }
 
+  // Inline links in standard and CTA footers
   :host(#{$c4d-prefix}-card-footer),
   :host(#{$c4d-prefix}-card-cta-footer) {
     .#{$prefix}--link-with-icon.#{$prefix}--link-with-icon--inline-icon {
-      display: flex;
-      align-items: center;
-      justify-content: flex-end;
-      inline-size: 100%;
-
       &:active {
         color: $link-primary-hover;
       }
@@ -683,93 +263,96 @@
     }
   }
 
-  //Contact card footer
+  // Contact and chat footers
   :host(#{$c4d-prefix}-card-footer[cta-type='contact']),
   :host(#{$c4d-prefix}-card-footer[cta-type='chat']) {
     pointer-events: none;
   }
 
-  // static card footer
-  :host(#{$c4d-prefix}-card-footer):not([parent-href]) {
-    .#{$prefix}--card__footer {
-      &:hover {
-        color: $link-primary-hover;
-      }
+  // The arrow uses the text color when the entire card is clickable.
+  :host(#{$c4d-prefix}-card-footer[parent-href]),
+  :host(#{$c4d-prefix}-card-cta-footer[parent-href]),
+  :host(#{$c4d-prefix}-feature-card-footer[parent-href]),
+  :host(#{$c4d-prefix}-feature-cta-footer[parent-href]),
+  :host(#{$c4d-prefix}-card-footer[cta-type='contact']),
+  :host(#{$c4d-prefix}-card-footer[cta-type='chat']) {
+    justify-self: flex-end;
 
-      &:active,
-      &:hover {
-        text-decoration: none;
+    .#{$prefix}--link-with-icon.#{$prefix}--link-with-icon--inline-icon:not(
+        .#{$prefix}--link--disabled
+      ),
+    .#{$prefix}--card__footer:not(.#{$prefix}--link--disabled) {
+      // The card shows the focus outline instead.
+      &:focus {
+        outline: none;
       }
 
       &::after {
-        content: none;
+        position: absolute;
+        z-index: 1;
+        content: '';
+        inset: 0;
       }
 
-      &:focus {
-        outline: $spacing-01 solid $focus;
+      &,
+      &:hover,
+      &:active {
+        color: $text-primary;
+        text-decoration: none;
       }
-    }
-
-    .#{$prefix}--card__cta__copy {
-      margin-inline-end: $spacing-03;
     }
   }
+}
 
-  :host(#{$c4d-prefix}-card)[color-scheme='inverse']:not([disabled]),
-  :host(#{$c4d-prefix}-card-group-item)[color-scheme='inverse']:not(
-      [disabled]
-    ) {
-    .#{$prefix}--tile {
-      border-color: $background-inverse;
+@mixin -card-inverse {
+  :host(#{$c4d-prefix}-card)[color-scheme='inverse'],
+  :host(#{$c4d-prefix}-card-group-item)[color-scheme='inverse'],
+  :host(#{$c4d-prefix}-feature-section-card-link)[color-scheme='inverse'],
+  .#{$prefix}--card-group__card {
+    .#{$prefix}--card {
       background-color: $background-inverse;
 
       &:hover {
-        .#{$c4d-prefix}-image,
-        ::slotted(#{$c4d-prefix}-image),
-        ::slotted(#{$c4d-prefix}-card-cta-image) {
-          filter: brightness(108%);
-
-          &::after {
-            display: none;
-          }
-        }
+        background-color: $background-inverse-hover;
       }
     }
 
-    .#{$prefix}--card__wrapper:hover {
-      background-color: $background-inverse-hover;
-    }
-
-    .#{$prefix}--card__heading,
-    .#{$prefix}--card__copy {
-      color: $icon-inverse;
-    }
-
-    .#{$prefix}--card__eyebrow {
-      color: $text-placeholder;
-    }
-
-    &:focus-within {
-      &::after {
-        position: absolute;
-        z-index: 2;
-        border: $spacing-01 solid $focus;
-        content: '';
-        inset: 0;
-        outline: 1px solid $focus-inset;
-        outline-offset: -3px;
-        pointer-events: none;
-      }
+    .#{$prefix}--card__copy,
+    ::slotted(#{$c4d-prefix}-card-eyebrow),
+    ::slotted(#{$c4d-prefix}-card-heading),
+    ::slotted(#{$c4d-prefix}-card-link-heading) {
+      color: $text-inverse;
     }
   }
 
+  // The footer arrow of an entirely clickable inverse card uses the inverse
+  // text color. This has to follow the `$text-primary` rule in `-card-footer`.
+  :host(#{$c4d-prefix}-card-footer[parent-href][color-scheme='inverse']),
+  :host(#{$c4d-prefix}-card-cta-footer[parent-href][color-scheme='inverse']),
+  :host(
+      #{$c4d-prefix}-feature-card-footer[parent-href][color-scheme='inverse']
+    ),
+  :host(
+      #{$c4d-prefix}-feature-cta-footer[parent-href][color-scheme='inverse']
+    ) {
+    .#{$prefix}--link-with-icon.#{$prefix}--link-with-icon--inline-icon:not(
+        .#{$prefix}--link--disabled
+      ),
+    .#{$prefix}--card__footer:not(.#{$prefix}--link--disabled) {
+      &,
+      &:hover,
+      &:active {
+        color: $text-inverse;
+      }
+    }
+  }
+}
+
+@mixin -card-headings {
   :host(#{$c4d-prefix}-card-heading),
   :host(#{$c4d-prefix}-card-link-heading) {
-    // Declarations before mixin call to avoid mixed-decls (Sass 1.79):
-    // content-width() expands to @media nested rules.
+    // Keep declarations before content-width, which emits media queries.
     display: block;
-    color: $text-primary;
-    margin-block-end: $spacing-10;
 
     @include content-width;
   }
@@ -779,63 +362,11 @@
   }
 
   :host(#{$c4d-prefix}-card-link-heading) {
-    // margin-block-end: 0 placed before type-style() to avoid mixed-decls (Sass 1.79).
-    margin-block-end: 0;
-
     @include type-style('heading-02');
   }
+}
 
-  :host(#{$c4d-prefix}-card)[color-scheme='inverse'],
-  :host(#{$c4d-prefix}-card-group-item)[color-scheme='inverse'],
-  :host(#{$c4d-prefix}-feature-section-card-link)[color-scheme='inverse'],
-  .#{$prefix}--card-group__card {
-    ::slotted(#{$c4d-prefix}-card-eyebrow),
-    ::slotted(#{$c4d-prefix}-card-heading),
-    ::slotted(#{$c4d-prefix}-card-link-heading) {
-      color: $text-inverse;
-    }
-
-    &:hover {
-      ::slotted(#{$c4d-prefix}-image),
-      ::slotted(#{$c4d-prefix}-card-cta-image) {
-        filter: brightness(108%);
-      }
-    }
-  }
-
-  @media print {
-    :host(#{$c4d-prefix}-card),
-    :host(#{$c4d-prefix}-card-group-item),
-    :host(#{$c4d-prefix}-card-cta),
-    :host(#{$c4d-prefix}-card-in-card),
-    :host(#{$c4d-prefix}-content-group-cards-item) {
-      border: 1px solid $layer-accent-01;
-
-      .#{$prefix}--card {
-        border: none;
-        background-color: $layer-02;
-      }
-
-      ::slotted(#{$c4d-prefix}-image),
-      ::slotted(#{$c4d-prefix}-card-cta-image),
-      .#{$prefix}--image {
-        display: none;
-      }
-    }
-
-    .#{$prefix}--card {
-      border: 1px solid $layer-accent-01;
-      background-color: $layer-02;
-
-      .#{$prefix}--card__img,
-      .#{$prefix}--card__image_img,
-      .#{$prefix}--image,
-      .#{$prefix}--card__video-thumbnail {
-        display: none;
-      }
-    }
-  }
-
+@mixin -card-disabled {
   :host(#{$c4d-prefix}-card[disabled]),
   :host(#{$c4d-prefix}-region-item[disabled]) {
     .#{$prefix}--card {
@@ -848,30 +379,26 @@
       color: $text-disabled;
     }
   }
+}
 
-  :host(#{$c4d-prefix}-card-cta-footer[cta-type='video']),
-  :host(#{$c4d-prefix}-card-footer[cta-type='video']) {
-    .#{$prefix}--link-with-icon.#{$prefix}--link-with-icon--inline-icon {
-      justify-content: space-between;
-    }
-  }
-
-  :host(#{$c4d-prefix}-card-footer[href])::after {
-    position: relative;
-  }
-
-  :host(#{$c4d-prefix}-card[href]):not([disable-image-zoom]):not([logo])
-    ::slotted(#{$c4d-prefix}-image),
-  :host(#{$c4d-prefix}-card[href]):not([disable-image-zoom]):not([logo])
-    #{$c4d-prefix}-image {
+@mixin -card-image-zoom {
+  // Custom properties set on the card host inherit into the slotted and
+  // rendered `c4d-image`. Logo cards are excluded because `c4d-image-logo`
+  // is also a `c4d-image`.
+  :host(#{$c4d-prefix}-card[href]:not([disable-image-zoom]):not([logo])),
+  :host(
+      #{$c4d-prefix}-card-group-item[href]:not([disable-image-zoom]):not([logo])
+    ) {
     --#{$c4d-prefix}--image-zoom--duration: #{$duration-slow-01};
     --#{$c4d-prefix}--image-zoom--easing: #{motion(standard, expressive)};
   }
 
-  :host(#{$c4d-prefix}-card[href]):not([disable-image-zoom]):not([logo]):hover
-    ::slotted(#{$c4d-prefix}-image),
-  :host(#{$c4d-prefix}-card[href]):not([disable-image-zoom]):not([logo]):hover
-    #{$c4d-prefix}-image {
+  :host(#{$c4d-prefix}-card[href]:not([disable-image-zoom]):not([logo]):hover),
+  :host(
+      #{$c4d-prefix}-card-group-item[href]:not([disable-image-zoom]):not(
+          [logo]
+        ):hover
+    ) {
     --#{$c4d-prefix}--image-zoom--scale: 1.05;
   }
 }

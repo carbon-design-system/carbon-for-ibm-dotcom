@@ -14,10 +14,6 @@ import { GRID_MODE } from './defs';
 import styles from './card-group.scss';
 import StableSelectorMixin from '../../globals/mixins/stable-selector';
 import HostListenerMixin from '@carbon/web-components/es/globals/mixins/host-listener.js';
-import MediaQueryMixin, {
-  MQBreakpoints,
-  MQDirs,
-} from '../../component-mixins/media-query/media-query';
 
 export { GRID_MODE };
 
@@ -29,10 +25,7 @@ const { stablePrefix: c4dPrefix } = settings;
  * @element c4d-card-group
  */
 @customElement(`${c4dPrefix}-card-group`)
-class C4DCardGroup extends MediaQueryMixin(
-  HostListenerMixin(StableSelectorMixin(LitElement)),
-  { [MQBreakpoints.MD]: MQDirs.MIN }
-) {
+class C4DCardGroup extends HostListenerMixin(StableSelectorMixin(LitElement)) {
   /**
    * Array to hold the card-heading elements within child items.
    */
@@ -81,13 +74,6 @@ class C4DCardGroup extends MediaQueryMixin(
   @state()
   private _cardsPerRowAuto = 3;
 
-  @state()
-  private _isMediumOrGreater = this.carbonBreakpoints.md.matches;
-
-  protected mediaQueryCallbackMD() {
-    this._isMediumOrGreater = this.carbonBreakpoints.md.matches;
-  }
-
   /**
    * Number of cards per column.
    * If `--c4d--card-group--cards-in-row` CSS custom property is set to `<c4d-card-group>`.
@@ -111,25 +97,6 @@ class C4DCardGroup extends MediaQueryMixin(
   @property({ attribute: 'grid-mode', reflect: true })
   gridMode = GRID_MODE.DEFAULT;
 
-  /**
-   * If using cards with pictogram.
-   */
-  // necessary to avoid using sameHeight utility
-  @property({ type: Boolean, reflect: true })
-  pictograms = false;
-
-  // Adding a class that will identify that c4d-card-group is inside c4d-content-block-cards for special treatment.
-  private isInsideBlockCards() {
-    const cardGroupParentEl = this.parentElement;
-
-    if (
-      cardGroupParentEl?.tagName.toLowerCase() ===
-      `${c4dPrefix}-content-block-cards`
-    ) {
-      this.classList.add('inside-block-cards');
-    }
-  }
-
   firstUpdated(changedProperties) {
     super.firstUpdated(changedProperties);
 
@@ -146,8 +113,6 @@ class C4DCardGroup extends MediaQueryMixin(
       document.body.getAttribute('data-fullwidthtemplate') === 'true';
     //Adds a class if true, for better css treatment in mobile for FW pages.
     this.classList.toggle('is-full-width-template', isFullWidthTemplate);
-
-    this.isInsideBlockCards();
   }
 
   updated(changedProperties) {
@@ -155,11 +120,6 @@ class C4DCardGroup extends MediaQueryMixin(
 
     if (changedProperties.has('gridMode')) {
       this._childItems.forEach((e) => (e.gridMode = this.gridMode));
-    }
-
-    //Setting grid mode to condensed in mobile in favor of scroll snap behavior
-    if (!this._isMediumOrGreater) {
-      this.gridMode = GRID_MODE.CONDENSED;
     }
   }
 
