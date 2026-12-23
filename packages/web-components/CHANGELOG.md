@@ -3,6 +3,22 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [2.66.0](https://github.com/carbon-design-system/carbon-for-ibm-dotcom/compare/@carbon/ibmdotcom-web-components@2.65.0...@carbon/ibmdotcom-web-components@2.66.0) (2026-12-23)
+
+
+### Bug Fixes
+
+* **link-list:** incorrect alignment as per 12952 ([#12744](https://github.com/carbon-design-system/carbon-for-ibm-dotcom/issues/12744)) ([1ff49ed](https://github.com/carbon-design-system/carbon-for-ibm-dotcom/commit/1ff49ed25c28cd94a810533f01c9a0ebb5963a67))
+
+
+### Features
+
+* add toggle to plex fonts ([#12743](https://github.com/carbon-design-system/carbon-for-ibm-dotcom/issues/12743)) ([0cbd62e](https://github.com/carbon-design-system/carbon-for-ibm-dotcom/commit/0cbd62edfe1023b87c1310df4cd1781e9ccd0be0))
+
+
+
+
+
 # [2.65.0](https://github.com/carbon-design-system/carbon-for-ibm-dotcom/compare/@carbon/ibmdotcom-web-components@2.64.0...@carbon/ibmdotcom-web-components@2.65.0) (2026-12-02)
 
 **Note:** Version bump only for package @carbon/ibmdotcom-web-components

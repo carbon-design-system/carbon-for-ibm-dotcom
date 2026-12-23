@@ -3,6 +3,17 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [2.63.0](https://github.com/carbon-design-system/carbon-for-ibm-dotcom/compare/@carbon/ibmdotcom-styles@2.62.0...@carbon/ibmdotcom-styles@2.63.0) (2026-12-23)
+
+
+### Bug Fixes
+
+* **link-list:** incorrect alignment as per 12952 ([#12744](https://github.com/carbon-design-system/carbon-for-ibm-dotcom/issues/12744)) ([1ff49ed](https://github.com/carbon-design-system/carbon-for-ibm-dotcom/commit/1ff49ed25c28cd94a810533f01c9a0ebb5963a67))
+
+
+
+
+
 # [2.62.0](https://github.com/carbon-design-system/carbon-for-ibm-dotcom/compare/@carbon/ibmdotcom-styles@2.61.0...@carbon/ibmdotcom-styles@2.62.0) (2026-12-02)
 
 **Note:** Version bump only for package @carbon/ibmdotcom-styles
