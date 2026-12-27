@@ -3506,7 +3506,7 @@ __metadata:
   resolution: "@carbon/ibmdotcom-styles@workspace:packages/styles"
   dependencies:
     "@carbon/icons-react": "npm:11.80.0"
-    "@carbon/layout": "npm:11.52.0"
+    "@carbon/layout": "npm:11.65.0"
     "@carbon/styles": "npm:1.65.0"
     "@carbon/themes": "npm:11.73.0"
     "@carbon/type": "npm:11.56.0"
@@ -3612,7 +3612,7 @@ __metadata:
     "@carbon/icon-helpers": "npm:10.80.0"
     "@carbon/icons": "npm:10.48.6"
     "@carbon/icons-react": "npm:^11.33.0"
-    "@carbon/layout": "npm:11.52.0"
+    "@carbon/layout": "npm:11.65.0"
     "@carbon/motion": "npm:11.45.0"
     "@carbon/pictograms-react": "npm:11.67.1"
     "@carbon/react": "npm:1.66.0"
@@ -3811,12 +3811,12 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@carbon/layout@npm:11.52.0, @carbon/layout@npm:^11.52.0":
-  version: 11.52.0
-  resolution: "@carbon/layout@npm:11.52.0"
+"@carbon/layout@npm:11.65.0":
+  version: 11.65.0
+  resolution: "@carbon/layout@npm:11.65.0"
   dependencies:
     "@ibm/telemetry-js": "npm:^1.5.0"
-  checksum: 10/f0ece5195ae3bbc6accbe895aadb29198e476ff32931b654d0cb98a4953fe0eacbed421dc292dc37af569d48d396d39f9494a8c28a18bffe56e6ac38fea92f13
+  checksum: 10/f94b24c7c2ca2045510fa3712250bedfdca33ab4b3623ba6f1f7626d9edf5483747a6036ea01550bc8860386a13dcd2d0ae658d2361797e9b56671537d2cb409
   languageName: node
   linkType: hard
 
@@ -3835,6 +3835,15 @@ __metadata:
   dependencies:
     "@ibm/telemetry-js": "npm:^1.5.0"
   checksum: 10/65f7958d4f8df9ccd21416a693f54ef6818fcf725f680f7f05ea3013ef877b56efefc48fab6b0e8ba657fae8d70b9ba558347138fb2d1d994184b834ee18f3c3
+  languageName: node
+  linkType: hard
+
+"@carbon/layout@npm:^11.52.0":
+  version: 11.52.0
+  resolution: "@carbon/layout@npm:11.52.0"
+  dependencies:
+    "@ibm/telemetry-js": "npm:^1.5.0"
+  checksum: 10/f0ece5195ae3bbc6accbe895aadb29198e476ff32931b654d0cb98a4953fe0eacbed421dc292dc37af569d48d396d39f9494a8c28a18bffe56e6ac38fea92f13
   languageName: node
   linkType: hard
 
