@@ -3614,7 +3614,7 @@ __metadata:
     "@carbon/icons-react": "npm:^11.33.0"
     "@carbon/layout": "npm:11.52.0"
     "@carbon/motion": "npm:11.45.0"
-    "@carbon/pictograms-react": "npm:11.67.1"
+    "@carbon/pictograms-react": "npm:11.116.0"
     "@carbon/react": "npm:1.66.0"
     "@carbon/styles": "npm:1.65.0"
     "@carbon/type": "npm:11.56.0"
@@ -3758,7 +3758,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@carbon/icon-helpers@npm:^10.52.0, @carbon/icon-helpers@npm:^10.53.1":
+"@carbon/icon-helpers@npm:^10.52.0":
   version: 10.53.1
   resolution: "@carbon/icon-helpers@npm:10.53.1"
   dependencies:
@@ -3773,6 +3773,15 @@ __metadata:
   dependencies:
     "@ibm/telemetry-js": "npm:^1.5.0"
   checksum: 10/4ed231232c6b40adb5f87e93214bb6f44e3ba0ae175c214668d3716670269c641a4a9b493fee6694ee98dbf979d980147fa955bcb872505af45e4bc925241e8c
+  languageName: node
+  linkType: hard
+
+"@carbon/icon-helpers@npm:^10.87.0":
+  version: 10.87.0
+  resolution: "@carbon/icon-helpers@npm:10.87.0"
+  dependencies:
+    "@ibm/telemetry-js": "npm:^1.5.0"
+  checksum: 10/34be86bccea9195cb07aa953d3a92cae046921e922f1d87418ddba5ceab92d89a6fdc8d2ac2e1bd85c2d21aa3b64d01f468c0c27faaba94509bfdeaca225eeab
   languageName: node
   linkType: hard
 
@@ -3856,16 +3865,16 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@carbon/pictograms-react@npm:11.67.1":
-  version: 11.67.1
-  resolution: "@carbon/pictograms-react@npm:11.67.1"
+"@carbon/pictograms-react@npm:11.116.0":
+  version: 11.116.0
+  resolution: "@carbon/pictograms-react@npm:11.116.0"
   dependencies:
-    "@carbon/icon-helpers": "npm:^10.53.1"
+    "@carbon/icon-helpers": "npm:^10.87.0"
     "@ibm/telemetry-js": "npm:^1.5.0"
-    prop-types: "npm:^15.7.2"
+    prop-types: "npm:^15.8.1"
   peerDependencies:
     react: ">=16"
-  checksum: 10/a89861572321134dbdffe780ab9a6d69dc60a091d72ea0253f099a9c89dc7c2aac750bdceb4ad2dc5a9e059992296c1e41702a46ef6d61bbce7deacf418554be
+  checksum: 10/40bff616f0f19c16c9c1063ad56f6d52c63fb253d16dd2592230d60db6b923cc013268b1a1d4d6e02f0ce39b838ec75816408117005f0010ef32d5da1c6b8e1e
   languageName: node
   linkType: hard
 
