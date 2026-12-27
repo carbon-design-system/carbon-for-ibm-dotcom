@@ -3609,7 +3609,7 @@ __metadata:
     "@carbon/ibmdotcom-services-store": "npm:1.53.7"
     "@carbon/ibmdotcom-styles": "npm:2.63.0"
     "@carbon/ibmdotcom-utilities": "npm:2.63.0"
-    "@carbon/icon-helpers": "npm:10.80.0"
+    "@carbon/icon-helpers": "npm:10.87.0"
     "@carbon/icons": "npm:10.48.6"
     "@carbon/icons-react": "npm:^11.33.0"
     "@carbon/layout": "npm:11.52.0"
@@ -3749,12 +3749,12 @@ __metadata:
   languageName: unknown
   linkType: soft
 
-"@carbon/icon-helpers@npm:10.80.0":
-  version: 10.80.0
-  resolution: "@carbon/icon-helpers@npm:10.80.0"
+"@carbon/icon-helpers@npm:10.87.0":
+  version: 10.87.0
+  resolution: "@carbon/icon-helpers@npm:10.87.0"
   dependencies:
     "@ibm/telemetry-js": "npm:^1.5.0"
-  checksum: 10/288a1432bc46124b20140fa6f4ab2afef15906f40a12bd96c0f3d545414550f2b983191300e8ce485f3023dadc76ff5853de5a9ab179a79129c1c50d0a78abc8
+  checksum: 10/34be86bccea9195cb07aa953d3a92cae046921e922f1d87418ddba5ceab92d89a6fdc8d2ac2e1bd85c2d21aa3b64d01f468c0c27faaba94509bfdeaca225eeab
   languageName: node
   linkType: hard
 
