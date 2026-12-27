@@ -137,7 +137,7 @@
     "@carbon/icon-helpers": "10.80.0",
     "@carbon/icons": "10.48.6",
     "@carbon/icons-react": "^11.33.0",
-    "@carbon/pictograms-react": "11.67.1",
+    "@carbon/pictograms-react": "11.116.0",
     "@carbon/react": "1.66.0",
     "@carbon/type": "11.56.0",
     "@open-wc/semantic-dom-diff": "~0.18.0",
