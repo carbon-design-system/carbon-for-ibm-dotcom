@@ -3505,7 +3505,7 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "@carbon/ibmdotcom-styles@workspace:packages/styles"
   dependencies:
-    "@carbon/icons-react": "npm:11.80.0"
+    "@carbon/icons-react": "npm:11.94.0"
     "@carbon/layout": "npm:11.52.0"
     "@carbon/styles": "npm:1.65.0"
     "@carbon/themes": "npm:11.73.0"
@@ -3767,25 +3767,25 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@carbon/icon-helpers@npm:^10.75.0":
-  version: 10.75.0
-  resolution: "@carbon/icon-helpers@npm:10.75.0"
+"@carbon/icon-helpers@npm:^10.87.0":
+  version: 10.87.0
+  resolution: "@carbon/icon-helpers@npm:10.87.0"
   dependencies:
     "@ibm/telemetry-js": "npm:^1.5.0"
-  checksum: 10/4ed231232c6b40adb5f87e93214bb6f44e3ba0ae175c214668d3716670269c641a4a9b493fee6694ee98dbf979d980147fa955bcb872505af45e4bc925241e8c
+  checksum: 10/34be86bccea9195cb07aa953d3a92cae046921e922f1d87418ddba5ceab92d89a6fdc8d2ac2e1bd85c2d21aa3b64d01f468c0c27faaba94509bfdeaca225eeab
   languageName: node
   linkType: hard
 
-"@carbon/icons-react@npm:11.80.0":
-  version: 11.80.0
-  resolution: "@carbon/icons-react@npm:11.80.0"
+"@carbon/icons-react@npm:11.94.0":
+  version: 11.94.0
+  resolution: "@carbon/icons-react@npm:11.94.0"
   dependencies:
-    "@carbon/icon-helpers": "npm:^10.75.0"
+    "@carbon/icon-helpers": "npm:^10.87.0"
     "@ibm/telemetry-js": "npm:^1.5.0"
     prop-types: "npm:^15.8.1"
   peerDependencies:
     react: ">=16"
-  checksum: 10/105e5fd204b69d9786b70ce7059a7f2369cfd83ad28a1370419392d848f205e520d5e74f6f78d0be30c6d69d3b977cdd4d0e60e2d1af1eb0332a100772323700
+  checksum: 10/06a793d49d9397aa123ef0520601612d28a4276322106fa9b71d35ac8a36586280c079776f0a2f77dcecfa56d09c4a98ac1cc17208abd5a289691fb67402d7a3
   languageName: node
   linkType: hard
 
