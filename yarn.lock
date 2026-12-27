@@ -3369,16 +3369,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@carbon/grid@npm:^11.52.0":
-  version: 11.52.0
-  resolution: "@carbon/grid@npm:11.52.0"
-  dependencies:
-    "@carbon/layout": "npm:^11.50.0"
-    "@ibm/telemetry-js": "npm:^1.5.0"
-  checksum: 10/4e98fe6f9a642f23f530de665cce1838e3e08f11c37faa6b378a72e4b717109f5552715725f6c04548916589425edebbf4d03898c833ceaf26cfa1b3e1149bb1
-  languageName: node
-  linkType: hard
-
 "@carbon/grid@npm:^11.55.0":
   version: 11.55.0
   resolution: "@carbon/grid@npm:11.55.0"
@@ -3386,6 +3376,16 @@ __metadata:
     "@carbon/layout": "npm:^11.52.0"
     "@ibm/telemetry-js": "npm:^1.5.0"
   checksum: 10/172c817e85c13af0dc1b39ee6386de1af0393beff650bc72ea3b618acdf6997a24585d21ad229b554648a0d6ab8570cc79e110f12c1931b0e472d7506f0e29ef
+  languageName: node
+  linkType: hard
+
+"@carbon/grid@npm:^11.68.0":
+  version: 11.68.0
+  resolution: "@carbon/grid@npm:11.68.0"
+  dependencies:
+    "@carbon/layout": "npm:^11.65.0"
+    "@ibm/telemetry-js": "npm:^1.5.0"
+  checksum: 10/70a389ca3b99da47d15d832e3634c8eb89e68f87768cd245c5563c1f23a0ece50c7f881bf16a5df574d6cdd1267ff33fd4c28d81c9306bba8d9d00af7f4ea6f2
   languageName: node
   linkType: hard
 
@@ -3509,7 +3509,7 @@ __metadata:
     "@carbon/layout": "npm:11.52.0"
     "@carbon/styles": "npm:1.65.0"
     "@carbon/themes": "npm:11.73.0"
-    "@carbon/type": "npm:11.56.0"
+    "@carbon/type": "npm:11.73.0"
     "@ibm/telemetry-js": "npm:^1.5.0"
     del: "npm:^6.0.0"
     gulp: "npm:^4.0.2"
@@ -3617,7 +3617,7 @@ __metadata:
     "@carbon/pictograms-react": "npm:11.67.1"
     "@carbon/react": "npm:1.66.0"
     "@carbon/styles": "npm:1.65.0"
-    "@carbon/type": "npm:11.56.0"
+    "@carbon/type": "npm:11.73.0"
     "@carbon/web-components": "npm:2.13.1"
     "@ibm/telemetry-js": "npm:^1.10.2"
     "@open-wc/semantic-dom-diff": "npm:~0.18.0"
@@ -3829,12 +3829,12 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@carbon/layout@npm:^11.50.0":
-  version: 11.50.0
-  resolution: "@carbon/layout@npm:11.50.0"
+"@carbon/layout@npm:^11.65.0":
+  version: 11.65.0
+  resolution: "@carbon/layout@npm:11.65.0"
   dependencies:
     "@ibm/telemetry-js": "npm:^1.5.0"
-  checksum: 10/65f7958d4f8df9ccd21416a693f54ef6818fcf725f680f7f05ea3013ef877b56efefc48fab6b0e8ba657fae8d70b9ba558347138fb2d1d994184b834ee18f3c3
+  checksum: 10/f94b24c7c2ca2045510fa3712250bedfdca33ab4b3623ba6f1f7626d9edf5483747a6036ea01550bc8860386a13dcd2d0ae658d2361797e9b56671537d2cb409
   languageName: node
   linkType: hard
 
@@ -3974,14 +3974,14 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@carbon/type@npm:11.56.0":
-  version: 11.56.0
-  resolution: "@carbon/type@npm:11.56.0"
+"@carbon/type@npm:11.73.0":
+  version: 11.73.0
+  resolution: "@carbon/type@npm:11.73.0"
   dependencies:
-    "@carbon/grid": "npm:^11.52.0"
-    "@carbon/layout": "npm:^11.50.0"
+    "@carbon/grid": "npm:^11.68.0"
+    "@carbon/layout": "npm:^11.65.0"
     "@ibm/telemetry-js": "npm:^1.5.0"
-  checksum: 10/c76b5ad1b3a98ad129d5f66eb4e7af170a7859f90205cf69c069d4fbcda93bfd981e028335b61b073de459b4b1d51af059df4d3866a22dda50792d07bcd9ba09
+  checksum: 10/dda3239236fcb6af924c7d947bb692b0c7697bd09e227e579703473ae3d0b6c8df31bd31d74e0797b3388115e058a0b2eac1bcfa4dedb91aea412ddad6847107
   languageName: node
   linkType: hard
 
