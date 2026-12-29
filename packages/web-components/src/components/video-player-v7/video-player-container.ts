@@ -215,6 +215,10 @@ export const C4DVideoPlayerContainerMixin = <
         ...oldEmbeddedVideos,
         [videoId]: kalturaPlayer,
       };
+      (this as unknown as C4DVideoPlayerComposite)._syncPlaybackState?.(
+        videoId,
+        kalturaPlayer
+      );
     }
 
     _setAutoplayPreference(preference: boolean) {

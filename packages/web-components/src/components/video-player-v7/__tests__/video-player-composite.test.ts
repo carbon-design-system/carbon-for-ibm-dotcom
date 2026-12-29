@@ -117,6 +117,67 @@ describe('c4d-video-player-composite-v7', function () {
     expect((embeddedVideoBaz as any).pause).toHaveBeenCalledWith();
   });
 
+  describe('syncing the playback state with the embedded player', function () {
+    let composite;
+    let player;
+
+    const emit = (
+      type: string,
+      state: { paused: boolean; ended?: boolean }
+    ) => {
+      Object.assign(player, { ended: false }, state);
+      player.dispatchEvent(new Event(type));
+    };
+
+    beforeEach(async function () {
+      render(template({ videoId: 'video-id-foo' }), document.body);
+      await Promise.resolve();
+      composite = document.querySelector('c4d-video-player-composite-v7');
+      composite.intersectionMode = true;
+      player = Object.assign(new EventTarget(), { paused: true, ended: false });
+      composite._syncPlaybackState('video-id-foo', player);
+    });
+
+    it('should follow the player, and update the button', async function () {
+      const videoPlayer = composite.querySelector('c4d-video-player-v7');
+      videoPlayer.intersectionMode = true;
+      const label = async () => {
+        await composite.updateComplete;
+        await videoPlayer.updateComplete;
+        return videoPlayer.shadowRoot
+          .querySelector('button')
+          .getAttribute('aria-label');
+      };
+
+      emit('play', { paused: false });
+      expect(composite.isPlaying).toBe(true);
+      expect(await label()).toBe('Pause');
+
+      // Unrelated changes in the player's DOM must not reset the state.
+      videoPlayer.appendChild(document.createElement('div'));
+      await new Promise((resolve) => setTimeout(resolve, 0));
+      expect(await label()).toBe('Pause');
+
+      emit('pause', { paused: true });
+      expect(composite.isPlaying).toBe(false);
+      expect(await label()).toBe('Play');
+    });
+
+    it('should ignore the pause emitted when an ambient video loops', function () {
+      emit('play', { paused: false });
+      emit('pause', { paused: true, ended: true });
+      expect(composite.isPlaying).toBe(true);
+    });
+
+    it('should ignore players of other videos', function () {
+      composite._syncPlaybackState(
+        'video-id-bar',
+        Object.assign(new EventTarget(), { paused: false })
+      );
+      expect(composite.isPlaying).toBe(false);
+    });
+  });
+
   afterEach(function () {
     render(undefined!, document.body);
   });

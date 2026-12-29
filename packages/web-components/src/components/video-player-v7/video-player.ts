@@ -125,6 +125,34 @@ class C4DVideoPlayer extends FocusMixin(StableSelectorMixin(LitElement)) {
   };
 
   /**
+   * `true` if clicking anywhere on the video should toggle playback.
+   *
+   * Excludes decorative background videos, and videos within a link or a
+   * clickable card, where a click is meant to navigate.
+   */
+  protected get _canToggleOnClick() {
+    return (
+      this.intersectionMode &&
+      !this.backgroundMode &&
+      !this.closest(`a, ${c4dPrefix}-card-in-card`)
+    );
+  }
+
+  /**
+   * Handles `click` event on the video area.
+   *
+   * @param event The event.
+   */
+  protected _handleClickVideo = (event: MouseEvent) => {
+    if (
+      this._canToggleOnClick &&
+      !(event.target as Element).closest('button')
+    ) {
+      this._handleTogglePlayback();
+    }
+  };
+
+  /**
    * @returns The video content.
    */
   protected _renderContent = () => {
@@ -181,26 +209,6 @@ class C4DVideoPlayer extends FocusMixin(StableSelectorMixin(LitElement)) {
         : html` <slot></slot> `;
     }
   };
-
-  /**
-   * setting the mutation observer on component load
-   */
-  connectedCallback() {
-    super.connectedCallback();
-    const playerObserver = new MutationObserver(() => {
-      if (this.querySelector('.playkit-is-playing')) {
-        this.isPlaying = true;
-      } else {
-        this.isPlaying = false;
-      }
-    });
-
-    playerObserver.observe(this as HTMLElement, {
-      childList: true,
-      subtree: true,
-      attributes: true,
-    });
-  }
 
   /**
    * Updates video thumbnail url to match video width
@@ -342,6 +350,8 @@ class C4DVideoPlayer extends FocusMixin(StableSelectorMixin(LitElement)) {
       name,
       buttonPosition,
       intersectionMode,
+      _canToggleOnClick: canToggleOnClick,
+      _handleClickVideo: handleClickVideo,
       _handleTogglePlayback: handleTogglePlayback,
       _renderContent: renderContent,
     } = this;
@@ -350,6 +360,8 @@ class C4DVideoPlayer extends FocusMixin(StableSelectorMixin(LitElement)) {
       [`${c4dPrefix}--video-player__video-container`]: true,
       [`${c4dPrefix}--video-player__aspect-ratio--${aspectRatio}`]:
         !!aspectRatio,
+      [`${c4dPrefix}--video-player__video-container--clickable`]:
+        canToggleOnClick,
     });
     const togglePlaybackClass = classMap({
       [`${c4dPrefix}--video-player__toggle-playback`]: true,
@@ -357,7 +369,10 @@ class C4DVideoPlayer extends FocusMixin(StableSelectorMixin(LitElement)) {
     });
 
     return html`
-      <div class="${aspectRatioClass}" part="video-container">
+      <div
+        class="${aspectRatioClass}"
+        part="video-container"
+        @click="${handleClickVideo}">
         ${intersectionMode
           ? html`
               <button

@@ -144,6 +144,63 @@ describe('c4d-video-player-v7', function () {
     ).toBe('video-name-foo-1');
   });
 
+  describe('toggling playback by clicking on the video', function () {
+    let videoPlayer;
+    let toggled;
+
+    const setup = async (wrapper: HTMLElement = document.body) => {
+      render(
+        template({
+          contentState: VIDEO_PLAYER_CONTENT_STATE.VIDEO,
+          videoId: 'video-id-foo',
+        }),
+        wrapper
+      );
+      videoPlayer = wrapper.querySelector('c4d-video-player-v7');
+      await videoPlayer.updateComplete;
+      toggled = jasmine.createSpy();
+      videoPlayer.addEventListener('c4d-video-player-toggle-playback', toggled);
+    };
+
+    const click = async (selector: string) => {
+      await videoPlayer.updateComplete;
+      videoPlayer.shadowRoot
+        .querySelector(selector)
+        .dispatchEvent(
+          new MouseEvent('click', { bubbles: true, composed: true })
+        );
+    };
+
+    it('should toggle once from the video area, and once from the button', async function () {
+      await setup();
+      videoPlayer.intersectionMode = true;
+      await click('[part="video-container"]');
+      expect(toggled).toHaveBeenCalledTimes(1);
+      await click('button svg');
+      expect(toggled).toHaveBeenCalledTimes(2);
+    });
+
+    it('should not toggle regular or decorative background videos', async function () {
+      await setup();
+      await click('[part="video-container"]');
+      videoPlayer.intersectionMode = true;
+      videoPlayer.backgroundMode = true;
+      await click('[part="video-container"]');
+      expect(toggled).not.toHaveBeenCalled();
+    });
+
+    it('should not toggle videos within a clickable card', async function () {
+      const card = document.body.appendChild(
+        document.createElement('c4d-card-in-card')
+      );
+      await setup(card);
+      videoPlayer.intersectionMode = true;
+      await click('[part="video-container"]');
+      expect(toggled).not.toHaveBeenCalled();
+      card.remove();
+    });
+  });
+
   afterEach(function () {
     render(undefined!, document.body);
   });
