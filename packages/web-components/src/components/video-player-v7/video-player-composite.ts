@@ -174,7 +174,8 @@ class C4DVideoPlayerComposite extends HybridRenderMixin(
         this._embedMedia?.(videoId)
           ?.then?.((player) => {
             if (player) {
-              this.playAllVideos();
+              // Not a user gesture, so leave the stored preference alone.
+              this.playAllVideos(false);
             }
           })
           ?.catch?.((err) => {
@@ -255,6 +256,36 @@ class C4DVideoPlayerComposite extends HybridRenderMixin(
       } else {
         this.playAllVideos();
       }
+    }
+  }
+
+  /**
+   * Keeps `isPlaying` in sync with the actual state of the embedded player, no
+   * matter what started or stopped it (our button, the player's own UI, or
+   * page scripts).
+   *
+   * @param videoId The video ID.
+   * @param player The embedded Kaltura player.
+   * @internal
+   */
+  _syncPlaybackState(videoId: string, player: any) {
+    if (!player?.addEventListener) {
+      return;
+    }
+    const sync = () => {
+      // Looping videos emit `pause` at the end of each pass, right before
+      // restarting. Ignore it so the toggle button doesn't flicker.
+      const isLooping =
+        player.ended && (this.intersectionMode || this.backgroundMode);
+      if (videoId === this.videoId && !isLooping) {
+        this.isPlaying = !player.paused;
+      }
+    };
+    player.addEventListener('play', sync);
+    player.addEventListener('pause', sync);
+    // Playback may have started before the listeners were attached.
+    if (!player.paused) {
+      sync();
     }
   }
 
